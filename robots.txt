@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hg.miyazawarin.org/sitemap.xml

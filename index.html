@@ -51,8 +51,8 @@ body.veh{
   --ink:#d3dde3; --ink-dim:#8ba0ac; --ink-faint:#5f7079;
   --brass:#5fa8d0; --brass-dim:#356b86; --danger:#d06a4a; --good:#5fb0a0;
 }
-.modeswitch{display:flex;border:1px solid var(--brass-dim);border-radius:var(--radius);overflow:hidden;margin-right:6px}
-.modeswitch button{background:transparent;color:var(--ink-dim);border:none;padding:6px 14px;cursor:pointer;
+.modeswitch{display:flex;flex:0 0 auto;border:1px solid var(--brass-dim);border-radius:var(--radius);overflow:hidden;margin-right:6px}
+.modeswitch button{background:transparent;color:var(--ink-dim);border:none;padding:6px 10px;cursor:pointer;flex:0 0 auto;min-width:100px;text-align:center;white-space:nowrap;
   font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:12px;transition:.12s}
 .modeswitch button:hover{color:var(--ink)}
 .modeswitch button.on{background:var(--brass);color:#12140d}
@@ -112,19 +112,45 @@ body.veh .topbar{background:linear-gradient(180deg,#1a232b,#111820)}
 .tabs button{background:transparent;border:1px solid transparent;border-bottom:none;padding:7px 16px 6px;font-family:"Oswald";letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--ink-dim);border-radius:var(--radius) var(--radius) 0 0}
 .tabs button[aria-selected="true"]{color:var(--bg);background:var(--brass);font-weight:600}
 
-.sidebar{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;max-height:calc(100vh - 55px);position:relative}
-.search{padding:12px}
+.sidebar{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;max-height:calc(100vh - 55px)}
+.sb-top{flex:0 0 auto;border-bottom:1px solid var(--line)}
+#wpnList{flex:1 1 auto;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#wpnList::-webkit-scrollbar{width:11px}
+#wpnList::-webkit-scrollbar-track{background:transparent}
+#wpnList::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px;border:3px solid var(--panel);background-clip:padding-box}
+#wpnList::-webkit-scrollbar-thumb:hover{background:var(--brass-dim);border-color:var(--panel);background-clip:padding-box}
+.search{padding:12px 12px 8px}
+.facchips{display:flex;gap:6px;padding:0 12px 8px;flex-wrap:wrap}
+.facchip{display:flex;align-items:center;gap:5px;padding:4px 9px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;cursor:pointer;color:var(--ink-dim);font-family:"Oswald";text-transform:uppercase;letter-spacing:.08em;font-size:11px;transition:color .12s,background .12s,border-color .12s}
+.facchip .fdot{width:9px;height:9px;border-radius:2px;box-shadow:0 0 0 1px #0004 inset}
+.facchip:hover{color:var(--ink);border-color:var(--brass-dim)}
+.facchip.on{color:var(--ink);background:#2c3020;border-color:var(--brass)}
+body.veh #facChips{display:none}
+.catchips{display:flex;gap:6px;padding:0 12px 12px;flex-wrap:wrap}
+.catchip{width:36px;height:30px;display:flex;align-items:center;justify-content:center;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;cursor:pointer;color:var(--ink-dim);padding:0;transition:color .12s,background .12s,border-color .12s}
+.catchip svg{width:19px;height:19px;fill:currentColor}
+.catchip:hover{color:var(--ink);border-color:var(--brass-dim)}
+.catchip.on{color:var(--bg);background:var(--brass);border-color:var(--brass)}
+body.veh #catChips{display:none}
+#vFacChips,#vCatChips{display:none}
+body.veh #vFacChips{display:flex}
+body.veh #vCatChips{display:flex}
 .search input{width:100%;background:#12140d;border:1px solid var(--line);color:var(--ink);padding:8px 10px;border-radius:var(--radius);font-family:"JetBrains Mono";font-size:13px}
 .search input::placeholder{color:var(--ink-faint)}
-.faction-head{padding:9px 12px 5px;font-family:"Oswald";text-transform:uppercase;letter-spacing:.14em;font-size:12px;display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);cursor:pointer;user-select:none}
+.faction-head{position:sticky;top:0;z-index:3;background:var(--panel);padding:10px 12px 7px;font-family:"Oswald";text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);cursor:pointer;user-select:none}
 .faction-head:hover{background:var(--panel-2)}
-.faction-head .chip{width:10px;height:10px;border-radius:2px;box-shadow:0 0 0 1px #0004 inset}
-.cat-head{padding:6px 12px 3px 20px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);cursor:pointer;user-select:none;display:flex;align-items:center;gap:6px}
-.cat-head:hover{color:var(--ink-dim)}
-.cat-head .cnt{margin-left:auto;font-family:"JetBrains Mono";font-size:10px;opacity:.6;letter-spacing:0}
+.faction-head .chip{width:11px;height:11px;border-radius:2px;box-shadow:0 0 0 1px #0004 inset}
+.cat-head{position:sticky;top:35px;z-index:2;background:var(--panel-2);padding:5px 12px 5px 18px;font-family:"Oswald";font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);cursor:pointer;user-select:none;display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cat-head:hover{color:var(--brass-hi,#e0b866);background:#20241a}
+.cat-head .cnt{margin-left:auto;font-family:"JetBrains Mono";font-size:10px;opacity:.7;letter-spacing:0;color:var(--ink-faint)}
+.cat-head .tw{color:var(--brass)}
 .tw{display:inline-block;font-size:9px;transition:transform .12s;width:9px;color:var(--ink-faint)}
 .closed .tw{transform:rotate(-90deg)}
-.wpn-item{padding:6px 12px 6px 24px;font-size:14px;color:var(--ink-dim);cursor:pointer;border-left:3px solid transparent;display:flex;justify-content:space-between;gap:8px}
+.wpn-item{padding:6px 12px 6px 28px;font-size:14px;color:var(--ink-dim);cursor:pointer;border-left:3px solid transparent;display:flex;justify-content:space-between;gap:8px}
+.wpn-item.fac-1{background:rgba(168,176,97,.075);border-left-color:rgba(168,176,97,.5)}
+.wpn-item.fac-2{background:rgba(127,149,163,.075);border-left-color:rgba(127,149,163,.5)}
+.wpn-item.fac-3{background:rgba(192,90,69,.085);border-left-color:rgba(192,90,69,.5)}
+.wpn-item.fac-0{background:rgba(143,138,111,.05);border-left-color:rgba(143,138,111,.4)}
 .wpn-item:hover{background:var(--panel-2);color:var(--ink)}
 .wpn-item[aria-current="true"]{background:#2c3020;color:var(--ink);border-left-color:var(--brass)}
 body.veh .wpn-item[aria-current="true"]{background:#1f2c34}
@@ -194,11 +220,10 @@ body.veh .seg button[aria-pressed="true"]{background:var(--brass);color:#0d1116;
 .stat-group h3.sec-h .tw{font-size:9px;color:var(--brass);transition:transform .12s}
 .stat-group.sec-closed h3.sec-h .tw{transform:rotate(-90deg)}
 .stat-group.sec-closed .sec-body{display:none}
-.grid{display:flex;flex-wrap:wrap;gap:6px}
-.cell{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:6px 8px;flex:1 1 118px;min-width:118px}
-.cell-n{flex:1 1 92px;min-width:92px;max-width:150px}
-.cell{max-width:260px}
-.cell-w{flex:2 1 150px;min-width:150px;max-width:320px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;align-content:start}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:6px 8px;min-width:0;overflow:hidden}
+.cell-n{}
+.cell-w{grid-column:span 2}
 .arm-divider{border-top:2px solid var(--brass-dim);padding-top:16px;margin-top:6px}
 .arm-divider h3{color:var(--brass);font-size:16px;letter-spacing:.12em}
 /* major section headers in the vehicle data sheet */
@@ -220,8 +245,8 @@ body.veh .seg button[aria-pressed="true"]{background:var(--brass);color:#0d1116;
 .cr{color:#c3ccd4;white-space:nowrap}
 .gd{color:#e7c15a;white-space:nowrap}
 .cr small,.gd small{color:inherit}
-.cell .k{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cell .v{font-family:"JetBrains Mono";font-size:16px;font-weight:500;margin-top:2px}
+.cell .k{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);white-space:normal;line-height:1.15;min-height:1.15em}
+.cell .v{font-family:"JetBrains Mono";font-size:16px;font-weight:500;margin-top:2px;overflow-wrap:anywhere}
 .cell .v small{font-size:10px;color:var(--ink-dim);font-weight:400}
 .cell.hot .v{color:var(--brass)}
 .cell.kill .v{color:var(--danger)}
@@ -230,7 +255,7 @@ body.veh .seg button[aria-pressed="true"]{background:var(--brass);color:#0d1116;
 
 .chartwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 12px 5px}
 .stat-flow{column-count:2;column-gap:16px}
-.stat-flow>.stat-group{break-inside:avoid;display:inline-block;width:100%;vertical-align:top;margin-bottom:12px}
+.stat-flow>.stat-group{break-inside:avoid;display:inline-block;width:100%;vertical-align:top;margin-bottom:16px}
 @media(max-width:1050px){.stat-flow{column-count:1}}
 .chart-legend{display:flex;gap:16px;font-size:12px;color:var(--ink-dim);margin-bottom:6px;flex-wrap:wrap}
 .chart-legend .k{display:inline-flex;align-items:center;gap:6px}
@@ -242,6 +267,15 @@ body.veh .seg button[aria-pressed="true"]{background:var(--brass);color:#0d1116;
 .curves-col .mini-grid{grid-template-columns:1fr}
 .curves-col .chartwrap{max-width:none;margin:0;padding:8px}
 .curves-title{font-family:"Oswald";font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 6px}
+.curve-toggles{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.ct-group{display:flex;align-items:flex-start;gap:8px}
+.ct-label{font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:10px;color:var(--ink-faint);min-width:52px;padding-top:4px}
+.ct-chips{display:flex;gap:5px;flex-wrap:wrap}
+.ct-chip{display:flex;align-items:center;gap:5px;padding:3px 8px;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;cursor:pointer;color:var(--ink-dim);font-size:11px;transition:color .12s,border-color .12s,background .12s}
+.ct-chip .ct-dot{width:8px;height:8px;border-radius:2px;box-shadow:0 0 0 1px #0004 inset}
+.ct-chip:hover{color:var(--ink);border-color:var(--brass-dim)}
+.ct-chip.on{color:var(--ink);border-color:var(--brass-dim);background:#2c3020}
+.curve-empty{color:var(--ink-faint);font-size:12px;padding:18px 8px;text-align:center;border:1px dashed var(--line);border-radius:6px}
 @media(max-width:1180px){.readouts-area{flex-wrap:wrap}.curves-col{flex-basis:100%;position:static}.curves-col .mini-grid{grid-template-columns:1fr 1fr}}
 .stat-cols{column-count:2;column-gap:14px}
 .stat-cols>.stat-group{break-inside:avoid;margin-bottom:12px;display:inline-block;width:100%}
@@ -280,8 +314,13 @@ body.veh .seg button:not([aria-pressed="true"]),body.veh .cfg-sel select,body.ve
 .rng::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--brass);cursor:pointer;border:2px solid #161810}
 .rng::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--brass);cursor:pointer;border:2px solid #161810}
 .spread-panes{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.fire-wrap{max-width:360px;margin:0 auto}
+.fire-pane{width:100%}
+.fire-wrap svg{max-height:300px;display:block;margin:0 auto}
 @media(max-width:560px){.spread-panes{grid-template-columns:1fr}}
 .spread-cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px;text-align:center}
+.rc-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.rc-seg{transform:scale(.82);transform-origin:right center}
 .hb-legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px;font-family:"JetBrains Mono";font-size:11px;color:var(--ink-dim)}
 .hb-legend span{display:inline-flex;align-items:center;gap:4px;opacity:.7}
 .hb-legend span.on{opacity:1;color:var(--ink)}
@@ -300,6 +339,35 @@ body.veh .seg button:not([aria-pressed="true"]),body.veh .cfg-sel select,body.ve
 .vs-pickbox{display:flex;align-items:center;gap:8px;flex:1 1 200px}
 .vs-dot{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:0 0 0 1px #0004 inset}
 .vs-pick{flex:1;background:#12140d;color:var(--ink);border:1px solid var(--line);padding:8px 9px;border-radius:var(--radius);font-size:14px}
+.vs-picker{position:relative;flex:1;min-width:0}
+.vs-pick-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;background:#12140d;color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;font-size:14px;cursor:pointer;text-align:left}
+.vs-pick-btn:hover{border-color:var(--brass-dim)}
+.vs-pick-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs-caret{color:var(--ink-faint);font-size:10px;flex:0 0 auto}
+.vs-menu{position:fixed;z-index:200;background:var(--panel);border:1px solid var(--brass-dim);border-radius:8px;box-shadow:0 10px 28px #000a;display:none;width:max-content;max-width:94vw}
+.vs-picker.open .vs-menu{display:block}
+.vs-search{display:block;width:calc(100% - 16px);margin:8px;padding:6px 9px;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;color:var(--ink);font-size:13px;font-family:"Barlow Semi Condensed",sans-serif}
+.vs-search:focus{outline:none;border-color:var(--brass-dim)}
+.vs-casc{display:flex;border-top:1px solid var(--line)}
+.vs-col{list-style:none;margin:0;padding:4px 0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;max-height:300px;border-right:1px solid var(--line);flex:0 0 auto;min-width:52px}
+.vs-col:last-child{border-right:none}
+.vs-col:empty{display:none}
+.vs-item{padding:5px 11px;cursor:pointer;font-size:13.5px;font-family:"Barlow Semi Condensed",sans-serif;color:var(--ink-dim);display:flex;justify-content:space-between;align-items:center;gap:12px;white-space:nowrap}
+.vs-item.fac-1{background:rgba(168,176,97,.08)}
+.vs-item.fac-2{background:rgba(127,149,163,.08)}
+.vs-item.fac-3{background:rgba(192,90,69,.09)}
+.vs-item.fac-0{background:rgba(143,138,111,.05)}
+.vs-flabel{display:inline-flex;align-items:center;gap:6px}
+.vs-fdot{width:8px;height:8px;border-radius:2px;box-shadow:0 0 0 1px #0004 inset}
+.vs-item:hover,.vs-item.hot{background:#2c3020;color:var(--ink)}
+.vs-casc .vs-item{font-size:14px}
+.vs-item.sel{color:var(--brass)}
+.vs-arr{color:var(--ink-faint);font-size:9px}
+.vs-none{color:var(--ink-faint);font-style:italic}
+.vs-fhead{position:sticky;top:0;background:var(--panel-2);padding:4px 11px;font-family:"Oswald";font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);border-bottom:1px solid var(--line)}
+.vs-results{display:none;max-height:320px;overflow-y:auto;padding:0 0 4px;border-top:1px solid var(--line);min-width:240px}
+.vs-tag{color:var(--ink-faint);font-size:10px;font-family:"Oswald";text-transform:uppercase;letter-spacing:.05em}
+.vs-empty{padding:14px;color:var(--ink-faint);font-size:13px;text-align:center}
 .vs-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px;table-layout:fixed}
 .vs-col-lbl{width:170px}
 .vs-col{width:240px}
@@ -334,13 +402,147 @@ body.veh .seg button:not([aria-pressed="true"]),body.veh .cfg-sel select,body.ve
 .vs-lbl{text-align:left !important;font-family:"Barlow Semi Condensed" !important;color:var(--ink-dim);font-size:12px;padding-right:24px !important}
 .vs-win{background:#c9a24b1a;color:var(--brass) !important}
 .vs-win small{color:var(--brass) !important;opacity:.7}
+/* compare: Data-Sheet-style readability — values centered under each weapon, light column strips */
+.vs-gtable td{font-size:14px;text-align:center}
+.vs-gtable td.vs-lbl{text-align:left}
+.vs-gtable td+td{border-left:1px solid #ffffff0d}
+.vs-headtable .vs-head+.vs-head{border-left:1px solid #ffffff0d}
+col.vs-col{width:210px}
+col.vs-col-lbl{width:200px}
+.vs-lbl{font-size:13px}
+/* compare: quick-loadout presets + copy-to-others */
+.vs-ldcell{vertical-align:top !important;padding:2px 10px 2px 2px !important}
+.vs-ldstack{display:flex;flex-direction:column;gap:6px}
+.vs-ldlbl{font-family:"Oswald";text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--ink-faint);margin:0 0 3px}
+.vs-ldchip{display:block;width:100%;text-align:center;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;color:var(--ink-dim);font-family:"Oswald";text-transform:uppercase;letter-spacing:.06em;font-size:11px;padding:7px 8px;transition:color .12s,background .12s,border-color .12s}
+.vs-ldchip:hover:not(:disabled){color:var(--ink);border-color:var(--brass-dim)}
+.vs-ldchip.on{background:var(--brass);color:#161810;border-color:var(--brass);font-weight:600}
+body.veh .vs-ldchip.on{color:#0d1116}
+.vs-ldchip:disabled{opacity:.4;cursor:default}
+.vs-cfgtools{display:flex;gap:6px;margin-bottom:6px}
+.vs-presetsel{flex:1 1 auto;min-width:0}
+.vs-copybtn{flex:0 0 auto;background:#12140d;border:1px solid var(--line);border-radius:var(--radius);color:var(--ink-dim);font-size:11px;padding:4px 9px;white-space:nowrap;transition:color .12s,border-color .12s}
+.vs-copybtn:hover:not(:disabled){color:var(--brass);border-color:var(--brass-dim)}
+.vs-copybtn:disabled{opacity:.4;cursor:default}
+body.veh .vs-copybtn{background:#0f161b}
+.vs-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--panel-2);border:1px solid var(--brass-dim);border-radius:6px;color:var(--ink);font-size:13px;font-family:"Barlow Semi Condensed",sans-serif;padding:9px 16px;box-shadow:0 8px 24px #000a;z-index:300;opacity:0;transition:opacity .2s;pointer-events:none}
+.vs-toast.show{opacity:1}
+/* Loadout Maker */
+body.veh #tabLoadout{display:none}
+.ldm-title{font-family:"Oswald";font-size:22px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);margin:0 0 10px}
+.ldm-head{display:inline-flex;flex-wrap:wrap;gap:22px;margin-bottom:10px;background:var(--panel);border:1px solid var(--brass-dim);border-radius:var(--radius);padding:10px 14px;width:auto;max-width:100%}
+.ldm-ctl>label{display:block;font-family:"Oswald";text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--brass);margin-bottom:6px}
+.ldm-head .seg button{font-size:12px;padding:7px 13px}
+.ldm-facbtn{display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.ldm-fdot{width:9px;height:9px;border-radius:2px;box-shadow:0 0 0 1px #0004 inset;flex:0 0 auto}
+.ldm-facbtn.on .ldm-fdot{display:none}
+.ldm-facseg{max-width:200px}
+.ldm-clsseg button{white-space:nowrap}
+.ldm-meter{display:inline-flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:7px 16px;margin-bottom:12px;width:auto;max-width:100%}
+.ldm-meter-l{font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--ink-dim)}
+.ldm-bar{flex:1 1 auto;height:10px;background:#12140d;border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:110px}
+body.veh .ldm-bar{background:#0f161b}
+.ldm-bar-fill{height:100%;background:var(--good);transition:width .15s}
+.ldm-meter.over .ldm-bar-fill{background:var(--danger)}
+.ldm-meter-v{font-family:"JetBrains Mono";font-size:14px;color:var(--ink);white-space:nowrap}
+.ldm-meter-v b{color:var(--brass);font-size:16px}
+.ldm-meter.over .ldm-meter-v b{color:var(--danger)}
+.ldm-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:820px){.ldm-grid{grid-template-columns:1fr}}
+.ldm-slot,.ldm-equip{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.ldm-equip{margin-bottom:48px}
+.ldm-slot-h{font-family:"Oswald";text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--brass);border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:12px}
+.ldm-sel{width:100%;background:#12140d;color:var(--ink);border:1px solid var(--line);padding:8px 9px;border-radius:var(--radius);font-size:14px}
+body.veh .ldm-sel{background:#0f161b}
+.ldm-inrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ldm-mini-l{font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:10px;color:var(--ink-faint);min-width:42px}
+.ldm-ammoseg,.ldm-sightsel{flex:1 1 auto}
+.ldm-note{font-family:"JetBrains Mono";font-size:13px;color:var(--ink-dim);margin-top:8px}
+.ldm-note b{color:var(--brass)}
+.ldm-stats{font-family:"JetBrains Mono";font-size:12px;color:var(--ink-faint);margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.ldm-empty{font-size:13px;color:var(--ink-faint);margin-top:10px;line-height:1.4}
+.ldm-equiplist{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ldm-equipitem{display:flex;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:5px 7px 5px 11px}
+.ldm-eqname{font-size:13px;color:var(--ink)}
+.ldm-eqep{font-family:"JetBrains Mono";font-size:11px;color:var(--brass)}
+.ldm-eqrm{background:transparent;border:none;color:var(--ink-faint);font-size:12px;padding:0 2px;line-height:1}
+.ldm-eqrm:hover{color:var(--danger)}
+.ldm-area{display:grid;grid-template-columns:290px 1fr;gap:16px;margin-bottom:24px;align-items:start}
+@media(max-width:820px){.ldm-area{grid-template-columns:1fr}}
+.ldm-depot{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;position:sticky;top:6px;display:flex;flex-direction:column}
+.ldm-dep-search{width:100%;background:#12140d;border:1px solid var(--line);color:var(--ink);padding:7px 9px;border-radius:var(--radius);font-family:"JetBrains Mono";font-size:12px;margin:2px 0 8px}
+body.veh .ldm-dep-search{background:#0f161b}
+.ldm-dep-search::placeholder{color:var(--ink-faint)}
+.ldm-dep-chips{padding:0 0 8px;gap:5px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.ldm-dep-chips .catchip{width:32px;height:27px}
+.ldm-dep-chips .catchip svg{width:17px;height:17px}
+.ldm-dep-list{overflow-y:auto;max-height:calc(100vh - 500px);min-height:200px;padding-right:3px}
+/* reuse the sidebar's brass scrollbar in the depot list + the compare weapon picker */
+.ldm-dep-list,.vs-col,.vs-results{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.ldm-dep-list::-webkit-scrollbar,.vs-col::-webkit-scrollbar,.vs-results::-webkit-scrollbar{width:11px;height:11px}
+.ldm-dep-list::-webkit-scrollbar-track,.vs-col::-webkit-scrollbar-track,.vs-results::-webkit-scrollbar-track{background:transparent}
+.ldm-dep-list::-webkit-scrollbar-thumb,.vs-col::-webkit-scrollbar-thumb,.vs-results::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px;border:3px solid var(--panel);background-clip:padding-box}
+.ldm-dep-list::-webkit-scrollbar-thumb:hover,.vs-col::-webkit-scrollbar-thumb:hover,.vs-results::-webkit-scrollbar-thumb:hover{background:var(--brass-dim);background-clip:padding-box}
+/* EP as small white circles (in-game style) + loadout badges */
+.epdots{display:inline-flex;vertical-align:middle}
+.epgrid{display:inline-flex;flex-direction:column;gap:3px}
+.eprow{display:flex;gap:3px}
+.epdot{width:8px;height:8px;border-radius:50%;background:#e8e4cf;box-shadow:0 0 0 1px #0004 inset;flex:0 0 auto}
+.epdot.empty{background:transparent;box-shadow:0 0 0 1px var(--line) inset}
+.epdot.over{background:var(--danger);box-shadow:none}
+.ldm-ep-dots .epdot{width:9px;height:9px}
+.ldm-dep-ep .epdot{width:7px;height:7px}
+.ldm-badges{margin:0 0 10px;padding-top:10px;border-top:1px solid var(--line)}
+.ldm-badges-l{display:block;font-family:"Oswald";text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--ink-faint);margin-bottom:6px}
+.ldm-badge-row{display:flex;flex-wrap:wrap;gap:22px}
+.ldm-badge{display:flex;flex-direction:column;gap:4px}
+.ldm-badge-n{font-family:"Oswald";text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--ink-dim)}
+.ldm-badge .seg{max-width:250px}
+.ldm-bonus{color:var(--good);font-size:11px}
+.ldm-dep-grp{margin-bottom:12px}
+.ldm-dep-h{font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:10px;color:var(--brass);border-bottom:1px solid var(--line);padding-bottom:3px;margin-bottom:5px}
+.ldm-dep-row{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 7px;border-left:3px solid transparent;border-radius:2px}
+.ldm-dep-row.fac-1{background:rgba(168,176,97,.075);border-left-color:rgba(168,176,97,.5)}
+.ldm-dep-row.fac-2{background:rgba(127,149,163,.075);border-left-color:rgba(127,149,163,.5)}
+.ldm-dep-row.fac-3{background:rgba(192,90,69,.085);border-left-color:rgba(192,90,69,.5)}
+.ldm-dep-row.fac-0{background:rgba(143,138,111,.05);border-left-color:rgba(143,138,111,.4)}
+.ldm-dep-n{flex:1 1 auto;font-size:13px;color:var(--ink-dim);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ldm-dep-ep{font-family:"JetBrains Mono";font-size:11px;color:var(--ink-faint);flex:0 0 auto}
+.ldm-dep-add{flex:0 0 auto;width:22px;height:22px;border:1px solid var(--line);border-radius:4px;background:#12140d;color:var(--brass);font-size:15px;line-height:1;padding:0}
+.ldm-dep-add:hover{border-color:var(--brass);background:#2a2415}
+body.veh .ldm-dep-add{background:#0f161b}
+.ldm-kit{min-width:0}
+.ldm-kit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:12px}
+.ldm-kit-card{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius);padding:11px 12px}
+.ldm-kit-head{display:flex;align-items:center;gap:8px}
+.ldm-kit-n{flex:1 1 auto;font-family:"Oswald";text-transform:uppercase;letter-spacing:.03em;font-size:14px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ldm-kit-ep{font-family:"JetBrains Mono";font-size:12px;color:var(--brass);flex:0 0 auto}
+.ldm-kit-rm{flex:0 0 auto;background:transparent;border:none;color:var(--ink-faint);font-size:12px;padding:0 2px;line-height:1}
+.ldm-kit-rm:hover{color:var(--danger)}
+.ldm-qbtn{width:24px;height:24px;border:1px solid var(--line);border-radius:4px;background:#12140d;color:var(--ink-dim);font-size:14px;line-height:1;padding:0}
+.ldm-qbtn:hover{border-color:var(--brass-dim);color:var(--brass)}
+body.veh .ldm-qbtn{background:#0f161b}
+.ldm-qv{font-family:"JetBrains Mono";font-size:14px;color:var(--ink);min-width:20px;text-align:center}
+.ldm-qbtn:disabled,.ldm-dep-add:disabled{opacity:.3;cursor:default}
+.ldm-meters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.ldm-meters .ldm-meter{margin-bottom:0}
+.slotsqs{display:inline-flex;gap:4px}
+.slotsq{width:13px;height:13px;border-radius:2px;background:transparent;box-shadow:0 0 0 1px var(--line) inset}
+.slotsq.on{background:var(--brass);box-shadow:none}
+body.veh .slotsq.on{background:var(--brass)}
+/* legacy / outdated marker for the cone-of-fire accuracy visuals */
+.legacy-note{background:#2a1512;border:1px solid var(--danger);border-radius:var(--radius);padding:9px 12px;font-size:12px;color:var(--ink-dim);line-height:1.45;margin-bottom:12px}
+.legacy-note b{color:var(--danger);font-family:"Oswald";letter-spacing:.06em;text-transform:uppercase}
+.legacy-note.acc-legacy{max-width:440px;margin-top:4px}
+.legacy-pane{opacity:.68;filter:grayscale(.3)}
+.legacy-tag{display:inline-block;background:var(--danger);color:#1a0f0d;font-family:"Oswald";text-transform:uppercase;letter-spacing:.07em;font-size:9px;padding:1px 5px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .vs-pickers{max-width:640px}
-.vs-presetwrap{max-width:900px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 18px;overflow:hidden}
+.vs-presetwrap{max-width:1180px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 18px;overflow:hidden}
 .vs-presethead{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;cursor:pointer;user-select:none;font-family:"Oswald";text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--brass)}
 .vs-presethead .cur{transition:transform .12s;font-size:10px}
 .vs-presetwrap.closed .cur{transform:rotate(-90deg)}
 .vs-presetwrap.closed .vs-presets{display:none}
-.vs-presets{display:flex;flex-wrap:wrap;gap:14px;padding:4px 14px 14px}
+.vs-presets{display:flex;flex-wrap:wrap;gap:12px 26px;padding:4px 16px 14px;justify-content:flex-start}
 
 .vs-preset{display:flex;flex-direction:column;gap:4px}
 .vs-preset>label{font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:9px;color:var(--ink-faint)}
@@ -379,6 +581,7 @@ td{font-family:"JetBrains Mono"} tbody tr{cursor:pointer} tbody tr:hover{backgro
       <button role="tab" aria-selected="true" data-view="detail">数据面板</button>
       <button role="tab" aria-selected="false" data-view="table" id="tabTable">武器列表</button>
       <button role="tab" aria-selected="false" data-view="versus">对比</button>
+      <button role="tab" aria-selected="false" data-view="loadout" id="tabLoadout">配装</button>
     </div>
     <span class="build mono" id="buildTag"></span>
     <div class="contact" id="contactWrap">
@@ -393,7 +596,13 @@ td{font-family:"JetBrains Mono"} tbody tr{cursor:pointer} tbody tr:hover{backgro
   </div>
 
   <aside class="sidebar">
-    <div class="search"><input id="search" placeholder="搜索武器…" autocomplete="off"></div>
+    <div class="sb-top">
+      <div class="search"><input id="search" placeholder="搜索武器…" autocomplete="off"></div>
+      <div class="facchips" id="facChips"></div>
+      <div class="catchips" id="catChips"></div>
+      <div class="facchips" id="vFacChips"></div>
+      <div class="catchips" id="vCatChips"></div>
+    </div>
     <div id="wpnList"></div>
   </aside>
 
@@ -417,9 +626,9 @@ td{font-family:"JetBrains Mono"} tbody tr{cursor:pointer} tbody tr:hover{backgro
       </div>
       <div class="layout">
         <div class="config" id="infConfig">
-          <div class="cfg-divider">配装</div>
+          <div class="cfg-divider" id="loadoutDiv">配装</div>
           <div class="cfg-selects" id="cfgSelects">
-            <div class="cfg-sel"><label>弹药</label><select id="ammoSel"></select></div>
+            <div class="cfg-sel" id="ammoSelWrap"><label>弹药</label><select id="ammoSel"></select></div>
             <div id="modBlocks" style="display:contents"></div>
           </div>
           <div id="fmlSlot" class="cfg-fml"></div>
@@ -450,6 +659,7 @@ td{font-family:"JetBrains Mono"} tbody tr{cursor:pointer} tbody tr:hover{backgro
     </section>
 
     <section class="tableview" id="versusView"></section>
+    <section class="tableview" id="loadoutView"></section>
   </main>
 </div>
 
@@ -474,7 +684,7 @@ const CATEGORIES = {
   11:"半自动步枪", 12:"栓动步枪", 13:"突击步枪",
   14:"轻机枪", 16:"冲锋枪", 17:"手枪",
   // non-gun infantry gear also present in this dataset:
-  4:"装备", 5:"反步兵地雷", 6:"反坦克地雷", 7:"反坦克武器", 8:"火箭筒", 9:"手雷",
+  4:"装备", 5:"反步兵地雷", 6:"反坦克地雷", 7:"反坦克武器", 8:"火箭筒", 9:"手雷", 20:"近战",
 };
 const MOD_CATEGORIES = { 2:"枪管", 3:"枪机/弹簧", 4:"瞄具", 5:"扳机" };
 // display order matching the in-game modification screen: Ammo (rendered first,
@@ -482,7 +692,7 @@ const MOD_CATEGORIES = { 2:"枪管", 3:"枪机/弹簧", 4:"瞄具", 5:"扳机" }
 const MOD_ORDER = [4,5,3,2];
 
 const HITBOX = [
-  {id:"torso",label:"躯干",mult:1.00},{id:"head",label:"头部",mult:3.56},
+  {id:"torso",label:"躯干",mult:1.00},{id:"head",label:"头部",mult:3.58},
   {id:"legs",label:"腿部",mult:0.80},{id:"arms",label:"手臂",mult:0.50},
 ];
 const HEAVYSET = [
@@ -557,6 +767,7 @@ function fmlRing(sec,label){
   box.innerHTML=svg+'<div class="fml-meta"><div class="fml-lbl">战场维护</div><div class="fml-sub" style="color:'+col+'">'+(label||(frac<1/3?"低":frac<2/3?"中":"高"))+' \u00b7 '+fmtMMSS(sec)+' / 4:00</div><div class="fml-note">每次阵亡补给 \u00b7 包含改装</div></div>';
   return box;
 }
+function headMultOf(w){ return (w.weaponcategoryid===17 || w.weaponcategoryid===20 || (w.weaponcategoryid===4 && (w.defaultAmmo?.damage||0)>0)) ? 4 : HITBOX.find(h=>h.id==="head").mult; } // pistols & melee headshot ×4
 function compute(w, cfg){
   const ammo = [w.defaultAmmo, ...(w.ammunition||[])].find(a=>a.id===cfg.ammoId) || w.defaultAmmo;
   const mods = (w.modifiers||[]).filter(m=>cfg.modIds.includes(m.id));
@@ -583,6 +794,7 @@ function compute(w, cfg){
   const rMul = ammo.recoilModifier ?? 1;
   const recoilUp    = Math.abs(w.camerarecoilup)       * f("fCameraRecoilUp")       * rMul;
   const recoilRight = Math.abs(w.camerarecoilright)    * f("fCameraRecoilRight")    * rMul;
+  const recoilRightSigned = w.camerarecoilright        * f("fCameraRecoilRight")    * rMul; // sign = drift direction
   const recoilVar   = Math.abs(w.camerarecoilvariance) * f("fCameraRecoilVariance") * rMul;
 
   // sway is the stance-dependent part
@@ -591,8 +803,13 @@ function compute(w, cfg){
 
   const dpsNear = dmgNear * rpm/60, dpsFar = dmgFar * rpm/60;
 
-  const hb = HITBOX.find(h=>h.id===cfg.hitbox).mult, hsRaw = HEAVYSET.find(h=>h.id===cfg.heavyset).mult;
+  const headM = headMultOf(w);
+  const hb = cfg.hitbox==="head" ? headM : HITBOX.find(h=>h.id===cfg.hitbox).mult, hsRaw = HEAVYSET.find(h=>h.id===cfg.heavyset).mult;
   const hs = cfg.hitbox==="head" ? 1 : hsRaw; // headshots bypass Heavy Set
+  // blast (explosive) stats — grenadier badge boosts blast, enemy Heavy Set reduces it
+  const explRadius = ammo.explosionradius||0;
+  const effBlast = Math.floor((ammo.explosiondamage||0)*grenMul*hsRaw);
+  const killRadius = (effBlast>TARGET_HP && explRadius>0) ? explRadius*(1-TARGET_HP/effBlast) : 0;
   const perNear = dmgNear*hb*hs, perFar = dmgFar*hb*hs;
   // effective per-hit damage & dps against the selected hit location + Heavy Set
   const effNear=perNear, effFar=perFar, effDpsNear=perNear*rpm/60, effDpsFar=perFar*rpm/60;
@@ -627,12 +844,12 @@ function compute(w, cfg){
   const buyG = w.purchaseCostGold    + (isDefaultAmmo(w,ammo)?0:(ammo.purchaseCostGold||0))    + mods.reduce((s,m)=>s+(m.purchaseCostGold||0),0);
 
   return {ammo,mods,rpm,velocity,dmgNear,dmgFar,rNear,rFar,rMax,cone,
-    recoilUp,recoilRight,recoilVar,sway,swayspeed:w.swayspeed,dpsNear,dpsFar,effNear,effFar,effDpsNear,effDpsFar,htkNear,htkFar,ttkNear,ttkFar,
+    recoilUp,recoilRight,recoilRightSigned,recoilVar,sway,swayspeed:w.swayspeed,dpsNear,dpsFar,effNear,effFar,effDpsNear,effDpsFar,htkNear,htkFar,ttkNear,ttkFar,
     equiptime:w.equiptime,swayFatigue:w.swayfatigue,bloom:w.aimpenaltyperbullet,turnPenalty:w.aimpenaltyturn,coneRecovery:w.aimpenaltycontractionpersec,
     armorMin,armorMax,penMin,penMax,penFarMin,penFarMax,armorDPS,
     penNearRange:ammo.armorPenetrationNearRange,penFarRange:ammo.armorPenetrationFarRange,
     reload,mag:w.clipsize,mags:w.clipCount,ep:w.equipmentPointsCost,
-    costPerShot,costPerShotG,costPerMag:costPerShot*w.clipsize,costPerMagG:costPerShotG*w.clipsize,buy,buyG};
+    costPerShot,costPerShotG,costPerMag:costPerShot*w.clipsize,costPerMagG:costPerShotG*w.clipsize,buy,buyG,headMult:headM,effBlast,explRadius,killRadius};
 }
 function dmgAtRange(s,d){
   if(d<=s.rNear) return s.dmgNear;
@@ -653,12 +870,12 @@ const gd=n=>`<span class="gd">${n} g</span>`;
 let state={wid:WEAPONS[0].id,ammoId:WEAPONS[0].defaultAmmo.id,modIds:[],hitbox:"torso",heavyset:"none",fastReload:"none",ironFist:"none",grenadier:"none",stance:"stand",
            versus:[{wid:WEAPONS[0].id,ammoId:WEAPONS[0].defaultAmmo.id,modIds:[]},
                    {wid:(WEAPONS[1]||WEAPONS[0]).id,ammoId:(WEAPONS[1]||WEAPONS[0]).defaultAmmo.id,modIds:[]},null],
-           spreadRange:100,view:"detail",sort:{key:"name",dir:1},open:{fac:{},cat:{}},secClosed:{},
+           spreadRange:100,view:"detail",sort:{key:"name",dir:1},open:{fac:{},cat:{}},catFilter:[],facFilter:[],secClosed:{},
            cfgOpen:{hitbox:true,heavyset:false,reload:false,ironfist:false,grenadier:false,stance:false},
            vs:{hitbox:"torso",heavyset:"none",fastReload:"none",ironFist:"none",grenadier:"none",stance:"stand"},
            vsBarClosed:false,vsGroupClosed:{},
            mode:"inf",vid:(typeof VEHICLES!=="undefined"?VEHICLES[0].id:null),vweap:0,vAmmoId:null,vModIds:[],
-           vhitbox:"torso",vheavyset:"none",vgunner:"none",vgrenadier:"none",vopen:{},silTarget:null,
+           vhitbox:"torso",vheavyset:"none",vgunner:"none",vgrenadier:"none",vopen:{},vCatFilter:[],vFacFilter:[],silTarget:null,recoilMode:"average",
            vmg:"none",vcrate:"none",vcrate2:"none",vmgOpen:false,cratesOpen:false,vsort:{key:"name",dir:1},
              vversus:[],vvs:{heavyset:"none",gunner:"none",grenadier:"none"},vvsBarClosed:false,vvsGroupClosed:{},
   sbFilter:{fac:"",cat:""},sbFilterOpen:false,tblFacSort:false,vsbFilter:{fac:"",cat:""},vsbFilterOpen:false,vtblFacSort:false};
@@ -679,6 +896,7 @@ const CAT_MERGE={
   7:{label:"反坦克",order:5}, 8:{label:"反坦克",order:5},
   5:{label:"地雷",order:6}, 6:{label:"地雷",order:6},
   9:{label:"手雷",order:7},
+  20:{label:"近战",order:8},
 };
 function catName(w){                       // merged category label for any item
   if(w.weaponcategoryid===4) return "杂项";
@@ -734,14 +952,49 @@ function buildSbFilterBar(mode){
   return wrap;
 }
 
+// game-level categories for the sidebar filter chips (icon-only, tooltip on hover)
+const GAME_CATS=[
+  {id:"weapons",label:"武器",cats:[11,12,13,14,16],
+   icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="46.1 164.1 369.8 371.8"><g transform="translate(0,1254) scale(0.1,-0.1)" fill="currentColor"><path d="M1749 9099 c-93 -74 -119 -100 -119 -120 0 -10 -11 -35 -25 -55 -30 -44 -31 -55 -7 -84 l18 -22 134 112 c74 62 141 118 149 125 11 11 7 20 -24 54 -21 22 -43 41 -50 41 -6 0 -41 -23 -76 -51z"/> <path d="M3311 10304 c-11 -8 -21 -21 -21 -27 0 -14 -68 -72 -232 -199 -58 -46 -137 -107 -174 -135 -37 -29 -77 -53 -89 -53 -20 0 -67 -33 -192 -136 -47 -38 -205 -162 -267 -208 -37 -28 -39 -28 -72 -12 -46 21 -56 20 -84 -9 -21 -23 -22 -36 -6 -75 5 -11 -31 -50 -124 -134 -78 -72 -130 -127 -130 -138 0 -22 28 -68 42 -68 5 0 53 37 106 83 53 46 127 108 164 138 130 106 314 256 416 339 57 47 114 93 127 104 25 20 45 15 45 -13 0 -10 -81 -84 -205 -187 -113 -93 -243 -200 -289 -239 -142 -118 -265 -219 -391 -320 -66 -54 -164 -133 -217 -177 l-97 -80 -26 -87 c-46 -151 -104 -225 -202 -258 -26 -9 -85 -45 -132 -81 -286 -218 -563 -437 -581 -459 -25 -32 -26 -90 -3 -123 55 -79 258 -347 272 -357 29 -22 75 -15 103 15 35 36 255 320 406 522 62 83 91 109 122 110 9 0 30 12 47 28 26 22 37 46 61 137 17 61 49 149 71 198 l40 87 48 -30 c88 -56 187 -37 270 52 71 78 79 156 27 246 -31 52 -38 40 115 175 164 144 720 667 731 687 6 10 10 34 10 53 0 30 11 43 103 125 56 50 149 133 207 185 l105 93 27 -15 c25 -14 31 -14 55 -1 49 28 42 50 -52 153 -48 53 -93 98 -100 101 -7 2 -22 -2 -34 -10z m-1246 -1580 c26 -10 48 -62 40 -100 -7 -39 -55 -98 -96 -120 -57 -29 -127 -8 -149 45 -21 53 10 69 50 26 21 -22 70 -35 70 -18 0 3 -12 27 -27 52 l-26 45 44 38 c44 38 62 44 94 32z"/> <path d="M3677 10657 l-47 -42 20 -30 c11 -16 20 -33 20 -37 0 -3 -55 -50 -122 -104 -68 -53 -127 -101 -132 -105 -5 -4 20 -39 54 -78 l63 -71 56 47 c31 26 90 79 132 117 41 39 112 104 157 144 45 40 82 80 82 89 0 24 -40 73 -59 73 -10 0 -30 -9 -44 -20 -14 -11 -29 -20 -34 -20 -5 0 -24 18 -42 40 -17 22 -37 40 -44 40 -7 0 -33 -19 -60 -43z"/></g></svg>'},
+  {id:"pistols",label:"手枪",cats:[17],
+   icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="463.5 219.2 370.3 273.4"><g transform="translate(0,1254) scale(0.1,-0.1)" fill="currentColor"><path d="M7897 10130 c-14 -12 -28 -35 -32 -57 -4 -21 -12 -41 -18 -45 -7 -4 -522 -8 -1144 -8 -1120 0 -1133 0 -1153 20 -11 11 -20 28 -20 38 0 32 -29 62 -60 62 -33 0 -57 -27 -66 -75 -4 -24 -15 -35 -47 -51 -32 -14 -50 -33 -76 -76 -19 -32 -39 -58 -46 -58 -7 0 -37 16 -66 36 -68 46 -91 54 -112 43 -27 -15 -20 -37 24 -87 80 -90 98 -170 57 -252 -24 -48 -77 -90 -112 -90 -33 0 -85 -37 -92 -66 -4 -16 -1 -39 9 -59 13 -26 29 -38 95 -64 142 -57 206 -137 206 -256 -1 -64 -4 -74 -297 -796 -57 -141 -107 -268 -111 -283 -10 -39 10 -98 42 -129 39 -38 88 -44 476 -57 319 -11 330 -11 355 8 34 25 39 72 11 116 l-21 34 111 339 c60 186 120 365 133 398 36 94 40 95 342 95 l250 0 60 28 c106 51 157 130 180 282 14 96 29 131 71 174 61 60 62 61 399 66 207 3 317 9 330 17 13 7 101 12 252 15 139 2 236 7 242 13 6 6 13 55 17 109 6 89 5 100 -11 112 -15 11 -71 14 -246 14 l-228 0 -65 -55 -65 -55 -1115 -2 c-1163 -1 -1168 -1 -1135 38 8 10 42 14 123 15 61 1 121 4 134 7 19 6 32 31 71 135 52 137 61 153 85 144 18 -7 11 -36 -40 -167 -19 -49 -34 -94 -34 -100 0 -5 11 -10 23 -10 22 0 29 14 74 137 34 96 54 139 66 141 32 6 28 -26 -17 -149 l-44 -124 101 -6 c56 -4 456 -7 889 -8 l787 -1 46 40 c82 71 76 70 357 70 213 0 257 2 276 16 21 14 22 22 22 138 0 110 -2 126 -21 150 -12 15 -30 26 -45 26 -26 0 -29 4 -39 62 -10 62 -86 89 -138 48z m-1294 -819 c73 -45 109 -151 84 -247 -17 -66 -60 -119 -123 -150 -46 -22 -62 -25 -195 -25 -100 -1 -156 3 -184 13 -58 20 -155 85 -155 103 0 19 56 194 81 251 12 30 26 44 50 53 17 6 33 11 35 11 2 0 -8 -24 -21 -52 -52 -117 -39 -231 34 -309 39 -40 70 -49 90 -25 9 11 7 26 -9 65 -40 103 -18 212 60 293 l49 51 84 -5 c64 -3 92 -9 120 -27z"/></g></svg>'},
+  {id:"explosives",label:"爆炸物",cats:[5,6,7,8,9],
+   icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="932.5 182.8 250.9 339.4"><g transform="translate(0,1254) scale(0.1,-0.1)" fill="currentColor"><path d="M9595 8930 c-61 -25 -83 -86 -87 -232 -3 -95 -1 -110 18 -135 35 -47 57 -53 215 -53 186 0 179 -6 180 156 0 65 4 146 8 178 12 92 4 96 -171 95 -79 0 -152 -4 -163 -9z"/> <path d="M9589 8415 c-35 -19 -53 -65 -44 -112 9 -51 55 -202 71 -235 26 -51 76 -71 190 -76 56 -2 114 -2 128 2 45 11 47 30 20 222 -21 148 -29 182 -46 197 -17 14 -41 17 -157 17 -98 -1 -143 -5 -162 -15z"/> <path d="M9803 9441 c-62 -38 -193 -266 -193 -336 0 -16 12 -38 29 -56 29 -29 30 -29 155 -29 123 0 125 0 145 26 12 15 21 38 21 51 0 24 12 81 52 244 12 47 19 93 15 102 -10 26 -180 24 -224 -2z"/> <path d="M9745 7890 c-26 -29 -14 -68 49 -165 71 -109 159 -197 212 -213 100 -29 112 -10 72 107 -16 47 -38 124 -49 171 -29 119 -30 120 -159 120 -94 0 -109 -2 -125 -20z"/> <path d="M10154 7913 c-18 -2 -40 -13 -49 -23 -17 -18 -17 -24 4 -107 38 -154 70 -249 89 -266 15 -14 40 -17 133 -17 77 0 121 4 132 13 16 11 59 146 92 285 16 68 11 93 -25 112 -18 9 -305 12 -376 3z"/> <path d="M10135 9445 c-14 -14 -32 -67 -57 -170 -53 -218 -53 -210 -29 -234 20 -20 32 -21 286 -21 l265 0 17 26 c16 24 16 31 -1 115 -24 129 -57 264 -67 280 -6 11 -50 15 -201 19 -183 5 -194 4 -213 -15z"/> <path d="M10036 8917 c-22 -22 -24 -34 -31 -186 -7 -153 -6 -165 12 -190 l20 -26 285 -3 c280 -2 285 -2 313 20 l28 22 -6 165 c-3 91 -8 173 -12 182 -13 34 -51 39 -321 39 -264 0 -265 0 -288 -23z"/> <path d="M10037 8412 c-22 -24 -21 -74 3 -242 15 -104 24 -139 40 -155 19 -19 34 -20 245 -22 287 -2 264 -17 299 198 31 187 31 194 6 219 -19 19 -33 20 -298 20 -258 0 -280 -1 -295 -18z"/> <path d="M10113 9825 c-37 -16 -44 -27 -83 -139 -35 -99 -36 -108 -12 -129 17 -15 56 -17 360 -17 230 0 343 3 347 11 4 5 -20 38 -53 73 -34 35 -75 92 -95 132 l-36 71 -77 6 c-133 12 -316 8 -351 -8z"/> <path d="M10069 10501 c-23 -24 -29 -38 -29 -74 0 -38 7 -54 53 -112 l52 -68 3 -179 3 -178 188 0 188 0 5 103 c4 88 9 112 37 172 17 39 45 87 61 107 19 23 30 48 30 68 0 45 47 90 94 90 19 0 38 -5 41 -11 6 -9 112 -4 123 6 10 9 -33 69 -61 85 -30 19 -53 20 -395 20 l-364 0 -29 -29z"/> <path d="M10774 7913 c-71 -3 -95 -8 -106 -21 -8 -9 -27 -64 -42 -122 -15 -58 -37 -135 -48 -173 -16 -54 -18 -70 -8 -82 16 -19 63 -19 105 1 64 30 187 172 241 276 27 53 30 77 12 101 -17 21 -42 24 -154 20z"/> <path d="M10644 9435 c-3 -14 3 -62 14 -108 35 -139 52 -217 52 -243 0 -13 9 -33 20 -44 18 -18 33 -20 144 -20 142 0 170 12 182 76 6 31 -1 51 -45 138 -99 197 -134 226 -275 226 -83 0 -86 -1 -92 -25z"/> <path d="M10753 8408 c-14 -16 -24 -49 -32 -113 -7 -49 -19 -125 -27 -169 -18 -98 -18 -92 6 -116 17 -17 33 -20 125 -20 190 0 220 26 279 243 30 109 27 136 -16 172 -28 24 -35 25 -172 25 -135 0 -144 -1 -163 -22z"/> <path d="M10754 8926 c-18 -14 -19 -26 -16 -193 3 -133 7 -184 18 -200 14 -22 20 -23 167 -23 134 0 156 2 185 20 47 29 55 58 48 182 -8 134 -21 176 -65 205 -31 21 -45 23 -176 23 -106 0 -146 -4 -161 -14z"/> <path d="M10942 10210 c-63 -28 -110 -68 -137 -115 -39 -65 -35 -75 30 -75 51 0 57 -3 96 -42 22 -24 72 -89 110 -146 65 -96 71 -102 92 -91 32 17 107 91 107 107 0 7 -35 68 -78 135 -43 67 -96 150 -118 184 -21 35 -43 63 -49 63 -5 0 -29 -9 -53 -20z"/> <path d="M10930 10391 c-45 -10 -146 -63 -186 -98 -54 -48 -101 -119 -124 -189 -18 -54 -22 -82 -18 -154 4 -77 9 -98 41 -162 64 -128 171 -211 309 -240 76 -16 180 1 265 43 162 78 258 255 234 429 -34 251 -273 421 -521 371z m173 -106 c100 -26 163 -79 218 -185 33 -64 34 -195 1 -261 -93 -190 -320 -250 -486 -129 -57 42 -112 128 -126 197 -35 166 71 334 239 379 62 17 87 17 154 -1z"/> <path d="M11367 9612 c-14 -15 -49 -41 -77 -57 -27 -17 -50 -35 -50 -42 0 -6 24 -69 54 -140 147 -348 198 -632 198 -1104 0 -297 4 -330 42 -337 77 -15 99 48 114 339 18 335 -26 728 -113 1016 -29 94 -121 333 -133 345 -5 5 -20 -4 -35 -20z"/></g></svg>'},
+  {id:"melee",label:"近战",cats:[20],
+   icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="205.5 679.4 371.2 386.3"><g transform="translate(0,1254) scale(0.1,-0.1)" fill="currentColor"><path d="M2522 2666 c-30 -42 -34 -44 -91 -48 -118 -8 -178 -77 -168 -193 6 -77 32 -128 108 -209 107 -115 226 -154 323 -106 59 29 89 78 94 156 4 59 7 66 43 99 22 19 39 38 39 41 0 12 -294 304 -305 304 -7 0 -26 -20 -43 -44z m26 -274 c17 -22 15 -39 -8 -62 -24 -24 -47 -25 -72 -3 -25 22 -23 59 4 77 25 18 56 13 76 -12z"/> <path d="M2763 2964 c-21 -9 -163 -174 -163 -190 0 -18 304 -324 322 -324 15 0 188 170 188 185 0 10 -321 335 -330 334 -3 0 -10 -3 -17 -5z"/> <path d="M2911 3123 c-44 -49 -81 -95 -81 -103 0 -8 74 -89 165 -180 l165 -164 97 97 97 97 -59 63 c-190 198 -272 277 -287 277 -9 0 -53 -39 -97 -87z"/> <path d="M3147 3362 c-48 -48 -87 -92 -87 -99 0 -6 75 -86 166 -177 120 -121 170 -164 180 -158 27 15 164 173 164 189 0 16 -311 333 -327 333 -5 0 -48 -39 -96 -88z"/> <path d="M3290 3851 c-16 -31 -14 -36 55 -113 55 -60 65 -77 65 -108 0 -38 -23 -67 -82 -105 -16 -9 -28 -23 -28 -30 0 -6 70 -83 156 -169 l157 -158 61 66 c34 36 70 66 80 66 11 0 67 -47 125 -104 88 -87 109 -103 124 -95 20 12 23 79 4 121 -12 27 -112 131 -465 481 -156 155 -171 167 -205 167 -26 0 -39 -6 -47 -19z"/> <path d="M5420 5449 c-69 -49 -197 -138 -285 -198 -88 -59 -193 -131 -234 -159 -41 -29 -144 -121 -230 -206 -377 -373 -1101 -1104 -1101 -1113 0 -5 77 -85 170 -178 l171 -168 447 451 c246 248 526 532 623 629 96 98 201 210 231 249 116 147 226 340 287 504 45 120 76 282 54 279 -5 0 -64 -41 -133 -90z m-646 -675 c6 -17 -61 -89 -558 -591 -137 -139 -257 -253 -267 -253 -20 0 -32 26 -21 45 4 8 185 194 402 413 389 393 428 427 444 386z"/></g></svg>'},
+  {id:"fieldgear",label:"野战装备",cats:[4],
+   icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="650.8 667.5 369.9 387.3"><g transform="translate(0,1254) scale(0.1,-0.1)" fill="currentColor"><path d="M9308 5650 c-300 -51 -539 -274 -599 -559 -11 -51 -8 -179 7 -318 7 -67 -16 -139 -63 -196 -31 -37 -358 -369 -1573 -1599 -203 -206 -324 -336 -340 -366 -21 -39 -25 -61 -25 -132 0 -73 4 -92 27 -136 51 -98 131 -144 248 -144 135 0 122 -11 572 470 1121 1197 1502 1594 1573 1636 37 21 51 23 165 23 140 -1 218 14 309 61 136 68 259 189 319 313 40 83 72 227 71 318 -1 91 -18 163 -40 167 -10 2 -102 -79 -232 -203 -257 -244 -235 -235 -398 -152 -88 44 -107 58 -122 89 -24 49 -35 214 -18 257 7 16 49 64 94 107 283 269 339 325 334 338 -11 29 -198 44 -309 26z m-620 -1409 c3 -19 -60 -87 -345 -375 -191 -193 -492 -498 -667 -678 -175 -180 -325 -329 -333 -332 -20 -8 -53 11 -53 31 0 9 213 231 474 492 261 262 566 570 679 685 208 213 237 234 245 177z m-1618 -1626 c41 -21 70 -74 70 -126 0 -135 -171 -190 -249 -80 -45 63 -35 137 25 191 28 24 44 30 80 30 25 0 58 -7 74 -15z"/></g></svg>'},
+];
+function gameCatOf(w){ const e=GAME_CATS.find(g=>g.cats.includes(w.weaponcategoryid)); return e?e.id:"other"; }
+const FAC_CHIPS=[{id:"1"},{id:"2"},{id:"3"},{id:"misc"}]; // US / GE / SU / Shared+gear
+function facLabel(id){ return id==="misc"?"杂项":({1:"美",2:"德",3:"苏"}[id]||id); }
+function facColor(id){ return (FACTIONS[id==="misc"?0:id]||{color:"#888"}).color; }
+function buildFacChips(){
+  const host=$("#facChips"); if(!host)return; host.innerHTML="";
+  FAC_CHIPS.forEach(fc=>{
+    const b=el("button","facchip"+(state.facFilter.includes(fc.id)?" on":""));
+    b.innerHTML=`<span class="fdot" style="background:${facColor(fc.id)}"></span>${facLabel(fc.id)}`;
+    b.title=(FACTIONS[fc.id==="misc"?0:fc.id]||{}).name||facLabel(fc.id);
+    b.onclick=()=>{const i=state.facFilter.indexOf(fc.id);if(i>=0)state.facFilter.splice(i,1);else state.facFilter.push(fc.id);buildFacChips();buildSidebar($("#search").value);};
+    host.appendChild(b);
+  });
+}
+function buildChips(){
+  const host=$("#catChips"); if(!host)return; host.innerHTML="";
+  GAME_CATS.forEach(g=>{
+    const b=el("button","catchip"+(state.catFilter.includes(g.id)?" on":""));
+    b.innerHTML=g.icon; b.title=g.label; b.setAttribute("aria-label",g.label);
+    b.onclick=()=>{ const i=state.catFilter.indexOf(g.id); if(i>=0)state.catFilter.splice(i,1); else state.catFilter.push(g.id); buildChips(); buildSidebar($("#search").value); };
+    host.appendChild(b);
+  });
+}
 function buildSidebar(filter=""){
   if(state.mode==="veh") return buildVehicleSidebar(filter);
   const list=$("#wpnList"); list.innerHTML="";
-  const f=filter.trim().toLowerCase(), searching=!!f;
-  const sbf=state.sbFilter||{fac:"",cat:""};
-  const shown=WEAPONS.filter(w=>!f||w.name.toLowerCase().includes(f))
-    .filter(w=>!sbf.fac||String(w.factiontemplateid)===sbf.fac||(w.factiontemplateid===0&&SHARED_FAC0_CATS.includes(w.weaponcategoryid)&&["1","2","3"].includes(sbf.fac)))
-    .filter(w=>!sbf.cat||String(w.weaponcategoryid)===sbf.cat);
+  const f=filter.trim().toLowerCase(), searching=!!f, chipActive=state.catFilter.length>0, facActive=state.facFilter.length>0, forceOpen=searching||chipActive||facActive;
+  const shown=WEAPONS.filter(w=>(!f||w.name.toLowerCase().includes(f))
+    && (!chipActive||state.catFilter.includes(gameCatOf(w)))
+    && (!facActive||state.facFilter.includes(groupOf(w).fac)));
 
   // ----- Misc group (shared/other + all equipment), flat list -----
   const misc=shown.filter(w=>groupOf(w).fac==="misc");
@@ -760,10 +1013,10 @@ function buildSidebar(filter=""){
   const catOrder=lbl=>{const e=Object.values(CAT_MERGE).find(x=>x.label===lbl);return e?e.order:99;};
 
   const factionBlock=(facKey,facName,facColor,cats,flatItems)=>{
-    const fOpen=searching || !!state.open.fac[facKey];
+    const fOpen=forceOpen || state.open.fac[facKey]!==false;
     const fh=el("div","faction-head"+(fOpen?"":" closed"),
       `<span class="tw">▾</span><span class="chip" style="background:${facColor}"></span>${facName}`);
-    fh.onclick=()=>{state.open.fac[facKey]=!state.open.fac[facKey];buildSidebar(filter);};
+    fh.onclick=()=>{state.open.fac[facKey]=state.open.fac[facKey]===false?true:false;buildSidebar(filter);};
     list.appendChild(fh);
     if(!fOpen)return;
     if(flatItems){                                   // Misc: no sub-categories
@@ -771,7 +1024,7 @@ function buildSidebar(filter=""){
       return;
     }
     Object.keys(cats).sort((a,b)=>catOrder(a)-catOrder(b)||a.localeCompare(b)).forEach(cat=>{
-      const key=facKey+":"+cat, cOpen=searching || !!state.open.cat[key], items=cats[cat];
+      const key=facKey+":"+cat, cOpen=forceOpen || !!state.open.cat[key], items=cats[cat];
       const ch=el("div","cat-head"+(cOpen?"":" closed"),
         `<span class="tw">▾</span>${cat}<span class="cnt">${items.length}</span>`);
       ch.onclick=()=>{
@@ -792,17 +1045,20 @@ function buildSidebar(filter=""){
   });
   if(misc.length) factionBlock("misc","杂项","#8f8a6f",null,misc);
 
-  $("#buildTag").textContent=WEAPONS.length+" 个武器已加载";
+  const LAST_UPDATED="2026-10-16"; // ← 站点或数据有变化时更新此日期
+  $("#buildTag").textContent=WEAPONS.length+" 个武器已加载 · 更新于 "+new Date(LAST_UPDATED+"T00:00").toLocaleDateString("zh-CN",{year:"numeric",month:"numeric",day:"numeric"});
 }
 function wpnItem(w){
-  const it=el("div","wpn-item",`<span>${w.name}</span><span class="ep">${w.equipmentPointsCost} EP</span>`);
+  const it=el("div","wpn-item fac-"+w.factiontemplateid,`<span>${w.name}</span><span class="ep">${w.equipmentPointsCost} EP</span>`);
   it.setAttribute("aria-current",w.id===state.wid); it.onclick=()=>selectWeapon(w.id);
   return it;
 }
+// keep the URL pointing at the open item so it can be shared (#w=<id> / #v=<id>)
+function setHash(){ const h=state.mode==="veh"?"#v="+state.vid:"#w="+state.wid; if(location.hash!==h){ try{history.replaceState(null,"",h);}catch(e){} } }
 function selectWeapon(id){
   state.wid=id; const w=curWeapon();
   state.ammoId=w.defaultAmmo.id; state.modIds=[]; state.view="detail";
-  ensureVisible(id);
+  setHash(); ensureVisible(id);
   syncTabs(); buildSidebar($("#search").value); renderDetail();
 }
 function seg(container,items,current,onPick){
@@ -822,6 +1078,8 @@ function renderDetail(){
   meta.appendChild(el("span","badge",w.equipmentPointsCost+" EP"));
 
   const asel=$("#ammoSel"); asel.innerHTML="";
+  const hasAmmoChoice=(w.ammunition||[]).length>0; // melee/equipment carry only a placeholder ammo
+  $("#ammoSelWrap").style.display=hasAmmoChoice?"":"none";
   [w.defaultAmmo,...(w.ammunition||[])].forEach((a,i)=>{
     const o=el("option",null,a.name+(i===0?" (默认)":"")); o.value=a.id;
     if(a.id===state.ammoId)o.selected=true; asel.appendChild(o);
@@ -842,6 +1100,7 @@ function renderDetail(){
     sel.onchange=()=>{const ids=cats[cid].map(m=>m.id);state.modIds=state.modIds.filter(id=>!ids.includes(id));if(sel.value)state.modIds.push(+sel.value);renderDetail();};
     blk.appendChild(sel); mb.appendChild(blk);
   });
+  $("#loadoutDiv").style.display=(hasAmmoChoice||ordered.length)?"":"none"; // no ammo & no mods → hide the whole Loadout header
 
   seg($("#hitboxSeg"),HITBOX,state.hitbox,id=>{state.hitbox=id;renderDetail();});
   seg($("#heavySeg"),HEAVYSET,state.heavyset,id=>{state.heavyset=id;renderDetail();});
@@ -868,7 +1127,9 @@ function renderDetail(){
 }
 
 function cell(k,v,unit,opts={}){
-  const c=el("div","cell"+(opts.hot?" hot":"")+(opts.kill?" kill":"")+(opts.w?" cell-"+opts.w:""));
+  const vtext=String(v).replace(/<[^>]*>/g,"");          // number text without markup
+  const wide=vtext.length>8;                              // long values (e.g. 2,000→1,428) span two columns
+  const c=el("div","cell"+(opts.hot?" hot":"")+(opts.kill?" kill":"")+(wide?" cell-w":""));
   c.appendChild(el("div","k",k));
   const val=el("div","v"); val.innerHTML=v+(unit?` <small>${unit}</small>`:"");
   if(opts.delta!=null && Math.abs(opts.delta)>0.0005){
@@ -932,13 +1193,12 @@ function renderGun(R,s,b){
   // cells within each section grow to fill their row.
   const flow=el("div","stat-flow");
   flow.appendChild(group("伤害",[
+    cell("有效伤害("+HITBOX.find(h=>h.id===state.hitbox).label+(state.heavyset!=="none"?" · 重装 "+HEAVYSET.find(h=>h.id===state.heavyset).label:"")+")",fmt(s.effNear,1)+" → "+fmt(s.effFar,1),"hp",{hot:true,delta:s.effNear-b.effNear,dd:1,betterWhenUp:true,w:"w"}),
     cell("射速",fmt(s.rpm),"rpm",{hot:true,delta:s.rpm-b.rpm,betterWhenUp:true,w:"n"}),
     cell("换弹",fmt(s.reload,2),"s",{delta:s.reload-b.reload,dd:2,betterWhenUp:false,w:"n"}),
-    cell("弹匣容量",s.mag,"发",{w:"n"}),
-    cell("携带弹匣数",s.mags,"",{w:"n"}),
-    cell("有效伤害("+HITBOX.find(h=>h.id===state.hitbox).label+(state.heavyset!=="none"?" · 重装 "+HEAVYSET.find(h=>h.id===state.heavyset).label:"")+")",fmt(s.effNear,1)+" → "+fmt(s.effFar,1),"hp",{hot:true,delta:s.effNear-b.effNear,dd:1,betterWhenUp:true,w:"w"}),
+    cell("弹药",`${s.mag}/${Math.max(0,s.mags-1)*s.mag}`,"",{w:"n"}),
     cell("每秒伤害",fmt(s.dpsNear)+" → "+fmt(s.dpsFar),"hp/s",{hot:true,w:"w"}),
-    cell("击杀所需命中数",fmt(s.htkNear)+" → "+fmt(s.htkFar),"",{kill:true,w:"n"}),
+    cell("击杀所需命中数",s.htkNear+" → "+s.htkFar,"",{kill:true,w:"n"}),
     cell("击杀时间",fmt(s.ttkNear)+" → "+fmt(s.ttkFar),"ms",{kill:true,w:"w"}),
     cell("射程",fmt(s.rNear,0)+" → "+fmt(s.rFar,0),"m",{w:"w"}),
     cell("最大射程",fmt(s.rMax),"m",{w:"n"}),
@@ -952,7 +1212,7 @@ function renderGun(R,s,b){
     cell("穿透有效射程",fmt(s.penNearRange)+"–"+fmt(s.penFarRange),"m",{w:"n"}),
   ]));
   flow.appendChild(group("操控",[
-    cell("武器散布",fmt(s.cone,3),"°",{hot:true,delta:s.cone-b.cone,dd:3,betterWhenUp:false}),
+    cell("武器散布",`0 <small>(${fmt(s.cone,3)}°)</small>`,"",{hot:true}),
     cell("后坐力↑",fmt(s.recoilUp,3),"",{delta:s.recoilUp-b.recoilUp,dd:3,betterWhenUp:false}),
     cell("后坐力↔",fmt(s.recoilRight,3),"",{delta:s.recoilRight-b.recoilRight,dd:3,betterWhenUp:false}),
     cell("后坐力散布",fmt(s.recoilVar,3),"",{delta:s.recoilVar-b.recoilVar,dd:3,betterWhenUp:false}),
@@ -986,8 +1246,9 @@ function renderExplosive(R,w){
   const thrown=(a.speed||0)>1;
   const grenMul=(GRENADIER.find(x=>x.id===state.grenadier)||{mult:1}).mult;  // blast damage
   const ironMul=(IRONFIST.find(x=>x.id===state.ironFist)||{mult:1}).mult;     // armor damage
-  const explDmg=Math.floor((a.explosiondamage||0)*grenMul), radius=a.explosionradius||0;
-  const directHit=a.damage?Math.floor(a.damage*grenMul):0;
+  const hsMult=(HEAVYSET.find(x=>x.id===state.heavyset)||{mult:1}).mult;      // enemy Heavy Set reduces infantry blast/direct damage
+  const explDmg=Math.floor((a.explosiondamage||0)*grenMul*hsMult), radius=a.explosionradius||0;
+  const directHit=a.damage?Math.floor(a.damage*grenMul*hsMult):0;
   const killR=(explDmg>TARGET_HP&&radius>0) ? radius*(1-TARGET_HP/explDmg) : 0;
   const aMinD=Math.floor((a.armorExplosionMinDamage||a.armorMinDamage||0)*ironMul), aMaxD=Math.floor((a.armorExplosionMaxDamage||a.armorMaxDamage||0)*ironMul);
   const pMin=(a.armorExplosionMinPenetration||a.armorMinPenetration||0)*1000;
@@ -999,9 +1260,9 @@ function renderExplosive(R,w){
   const costUse=useCost(a,"maxConditionRepairCredits")+useCost(w,"maxConditionRepairCredits");
   const costUseG=useCost(a,"maxConditionRepairGold")+useCost(w,"maxConditionRepairGold");
 
-  // side column mirrors the gun sheet: a small chart lives here (blast falloff)
+  // side column mirrors the gun sheet: toggleable blast/armor curves
   const C=$("#curvesCol");
-  if(C){ C.innerHTML=""; if(explDmg&&radius){const cw=el("div");cw.appendChild(el("div","curves-title","爆炸衰减"));cw.appendChild(blastChart(explDmg,radius,killR));C.appendChild(cw);} }
+  if(C){ C.innerHTML=""; const cw=el("div"); cw.appendChild(el("div","curves-title","爆炸衰减")); cw.appendChild(explosiveCurves(w)); C.appendChild(cw); }
 
   const flow=el("div","stat-flow");
   flow.appendChild(group("伤害",[
@@ -1023,7 +1284,7 @@ function renderExplosive(R,w){
 
   flow.appendChild(group("操控",[
     cell("类型",isMine?"放置":(a.speed>40?"发射":"投掷"),""),
-    cone?cell("武器散布",fmt(cone,3),"°",{}):null,
+    cone?cell("武器散布",`0 <small>(${fmt(cone,3)}°)</small>`,"",{}):null,
     cell("装备时间",fmt(w.equiptime??0,2),"s",{}),
     cell("装备点数",w.equipmentPointsCost,""),
   ].filter(Boolean)));
@@ -1056,12 +1317,18 @@ function blastChart(explDmg,radius,killR){
 
 function renderEquipment(R,w){
   const a=w.defaultAmmo||{};
+  const base=a.damage||0;
+  const hbId=state.hitbox, hbMult=hbId==="head"?headMultOf(w):(HITBOX.find(h=>h.id===hbId)||{mult:1}).mult;
+  const hsMult=hbId==="head"?1:(HEAVYSET.find(h=>h.id===state.heavyset)||{mult:1}).mult; // headshots bypass Heavy Set
+  const eff=Math.floor(base*hbMult*hsMult);
+  const hbLbl=(HITBOX.find(h=>h.id===hbId)||{label:hbId}).label;
+  const effLabel="有效伤害 · "+hbLbl+(hbId!=="head"&&state.heavyset!=="none"?" · 重装 "+(HEAVYSET.find(h=>h.id===state.heavyset)||{label:state.heavyset}).label:"");
   const costUse=useCost(a,"maxConditionRepairCredits")+useCost(w,"maxConditionRepairCredits");
   const costUseG=useCost(a,"maxConditionRepairGold")+useCost(w,"maxConditionRepairGold");
   R.appendChild(group("物品",[
     cell("类型",CATEGORIES[w.weaponcategoryid]||"装备",""),
-    a.damage?cell("近战伤害",fmt(a.damage),"hp",{}):null,
-    a.rangemax?cell("射程/触及范围",fmt(a.rangemax),"m",{}):null,
+    base?cell("近战伤害",fmt(base),"hp",{}):null,
+    base?cell(effLabel,fmt(eff),"hp",{hot:true}):null,
     cell("装备点数",w.equipmentPointsCost,""),
   ].filter(Boolean)));
   R.appendChild(group("经济",[
@@ -1076,33 +1343,42 @@ function buildAccuracy(opts={}){
   if(state.silTarget==null) state.silTarget="soldier";
   lastTarget=state.silTarget; lastRecoil=opts.recoil!==false;
   const wrap=el("div","chartwrap acc-wrap");
-  const head=el("div",null,'<div id="spreadReadout" class="spread-readout"></div>'+
+  const head=el("div",null,'<div id="spreadReadout" class="spread-readout legacy-pane"></div>'+
     '<div class="spread-slider"><span>10 m</span>'+
     `<input id="spreadSlider" class="rng" type="range" min="10" max="600" step="5" value="${state.spreadRange}">`+
     '<span>600 m</span><span id="spreadDmg" class="spread-dmg"></span>'+
     '<div class="seg sil-seg" id="silSeg" style="margin-left:auto"></div></div>');
   const spreadCap=lastTarget==="tank"?"对M5A1斯图尔特散布":"对士兵散布";
-  let paneHTML='<div><div class="spread-cap" id="silCap">'+spreadCap+'</div><div id="silhouetteBox"></div></div>';
-  if(lastRecoil) paneHTML+='<div><div class="spread-cap">后坐力模式 (一个弹匣)</div><div id="recoilBox"></div></div>';
+  let paneHTML='<div class="legacy-pane"><div class="spread-cap" id="silCap"><span class="legacy-tag">旧版</span>'+spreadCap+'</div><div id="silhouetteBox"></div></div>';
+  if(lastRecoil) paneHTML+='<div><div class="spread-cap rc-cap">后坐力模式 (一个弹匣)<div class="seg rc-seg" id="recoilSeg"></div></div><div id="recoilBox"></div></div>';
   const panes=el("div","spread-panes "+(lastRecoil?"spread-panes-2":"spread-panes-1"),paneHTML);
-  wrap.appendChild(head); wrap.appendChild(panes);
+  wrap.appendChild(head);
+  wrap.appendChild(el("div","legacy-note acc-legacy","游戏内已停用散布（CoF），下方散布数值与散布角为旧数据，已不再反映当前精度。"+(lastRecoil?" 后坐力弹道不受影响。":"")));
+  wrap.appendChild(panes);
   setTimeout(()=>{
     const sl=document.getElementById("spreadSlider"); if(sl)sl.oninput=()=>{state.spreadRange=+sl.value;updateSpread();};
     const ss=document.getElementById("silSeg");
     const silItems=[{id:"soldier",label:"士兵"},{id:"tank",label:"坦克"}];
     const pickSil=id=>{state.silTarget=id;lastTarget=id;
-      seg(ss,silItems,state.silTarget,pickSil); // re-render so the highlight follows the pick
+      seg(ss,silItems,state.silTarget,pickSil);
       const cap=document.getElementById("silCap"); if(cap)cap.textContent=id==="tank"?"对M5A1斯图尔特散布":"对士兵散布";
       updateSpread();};
     if(ss) seg(ss,silItems,state.silTarget,pickSil);
+    const rs=document.getElementById("recoilSeg");
+    if(rs){
+      const rcItems=[{id:"example",label:"示例"},{id:"average",label:"平均"}];
+      const pickRc=id=>{state.recoilMode=id; seg(rs,rcItems,state.recoilMode,pickRc); updateSpread();};
+      seg(rs,rcItems,state.recoilMode||"example",pickRc);
+    }
+    updateSpread();
   },0);
   return wrap;
 }
 
 function updateSpread(){
-  const d=state.spreadRange, deg=lastCone, r=coneRadius(deg,d); // ± m
-  const dia=2*r;
+  const d=state.spreadRange, deg=lastCone, r=coneRadius(deg,d);
   const ro=document.getElementById("spreadReadout");
+  const dia=2*r;
   if(ro){
     const ref = lastTarget==="tank"
       ? `≈ ${Math.round(dia/2.26*100)}% 的斯图亚特车高`   // M5A1 side profile ≈ 2.26 m tall
@@ -1113,7 +1389,7 @@ function updateSpread(){
       `<span class="dim">(${(dia*100).toFixed(1)} cm 跨度, ${ref})</span>`+tHit;
   }
   const sb=document.getElementById("silhouetteBox"); if(sb) sb.innerHTML= lastTarget==="tank"?tankSVG(r):silhouetteSVG(r);
-  const rb=document.getElementById("recoilBox"); if(rb && lastStats) rb.innerHTML=recoilSVG(lastStats,lastStatsBase);
+  const rb=document.getElementById("recoilBox"); if(rb && lastStats) rb.innerHTML=recoilSVG(lastStats,lastStatsBase,state.recoilMode||"example");
   const dm=document.getElementById("spreadDmg");
   if(dm){
     if(lastTarget==="soldier"&&lastStats){
@@ -1153,10 +1429,22 @@ function tankSVG(r){
 // their real proportions — so a disc bigger than the soldier reads as "you'll miss".
 // Body regions are tinted by their hit-damage multiplier; the selected hitbox is outlined.
 const HB_COLOR={head:"#d24b34",torso:"#c9a24b",legs:"#8a9a56",arms:"#5f6350"};
+// faint 1.8 m soldier used purely as a height reference inside the recoil panel
+function refSoldier(cx,chestY,sc){
+  const personH=1.8, CF=0.42;                              // chest/aim at 0.42 from top — matches the accuracy silhouette
+  const T=f=>(chestY+(f-CF)*personH*sc), M=fr=>fr*personH*sc, sw=0.52*sc, hr=0.11*sc;
+  return `<g opacity=".3" fill="var(--ink-faint)" stroke="none">`
+    +`<ellipse cx="${cx}" cy="${T(0.13).toFixed(1)}" rx="${hr.toFixed(1)}" ry="${(hr*1.15).toFixed(1)}"/>`
+    +`<rect x="${(cx-sw*0.62).toFixed(1)}" y="${T(0.30).toFixed(1)}" width="${(sw*0.16).toFixed(1)}" height="${M(0.34).toFixed(1)}" rx="4"/>`
+    +`<rect x="${(cx+sw*0.46).toFixed(1)}" y="${T(0.30).toFixed(1)}" width="${(sw*0.16).toFixed(1)}" height="${M(0.34).toFixed(1)}" rx="4"/>`
+    +`<path d="M ${(cx-sw/2).toFixed(1)} ${T(0.30).toFixed(1)} Q ${cx} ${T(0.26).toFixed(1)} ${(cx+sw/2).toFixed(1)} ${T(0.30).toFixed(1)} L ${(cx+sw*0.4).toFixed(1)} ${T(0.62).toFixed(1)} L ${(cx-sw*0.4).toFixed(1)} ${T(0.62).toFixed(1)} Z"/>`
+    +`<rect x="${(cx-sw*0.4).toFixed(1)}" y="${T(0.62).toFixed(1)}" width="${(sw*0.36).toFixed(1)}" height="${M(0.38).toFixed(1)}" rx="4"/>`
+    +`<rect x="${(cx+sw*0.04).toFixed(1)}" y="${T(0.62).toFixed(1)}" width="${(sw*0.36).toFixed(1)}" height="${M(0.38).toFixed(1)}" rx="4"/></g>`;
+}
 function silhouetteSVG(r){
   const VB=210, personH=1.8;
   const sceneM=Math.max(personH*1.15, 2*r*1.25, 0.6), k=VB/sceneM;
-  const cx=VB/2, topY=(VB-personH*k)/2, chestY=topY+0.55*personH*k;
+  const cx=VB/2, topY=(VB-personH*k)/2, chestY=topY+0.42*personH*k;
   const sel=state.hitbox, out=p=>p===sel?'stroke="#f4efdc" stroke-width="2"':'stroke="#00000030" stroke-width="1"';
   const M=(m)=>m*personH*k, T=(m)=>topY+m*personH*k; // helpers: metres of body → px
   const shoulderW=0.52*k, headR=0.11*k;
@@ -1220,7 +1508,8 @@ function metricChart(s,opts){
     if(opts.stepped&&prev!==null&&v!==prev.v)p.push(`${X(d).toFixed(1)},${Y(prev.v).toFixed(1)}`);
     p.push(`${X(d).toFixed(1)},${Y(v).toFixed(1)}`); prev={d,v};}
   const kill=opts.kill100&&Y(100)>pad.t&&Y(100)<pad.t+ih?`<line x1="${pad.l}" y1="${Y(100)}" x2="${W-pad.r}" y2="${Y(100)}" stroke="#8a8770" stroke-dasharray="4 3" opacity=".8"/>`:'';
-  const svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet">${grid}${kill}<polyline points="${p.join(' ')}" fill="none" stroke="${opts.color}" stroke-width="2.5"/><g class="mc-cross" style="opacity:0"><line class="mcl" y1="${pad.t}" y2="${pad.t+ih}" stroke="#f4efdc" stroke-width="1" opacity=".5"/><circle class="mcd" r="3.5" fill="${opts.color}"/></g></svg>`;
+  const killMark=(opts.killMark>0&&opts.killMark<=maxD)?`<line x1="${X(opts.killMark).toFixed(1)}" y1="${pad.t}" x2="${X(opts.killMark).toFixed(1)}" y2="${pad.t+ih}" stroke="var(--good)" stroke-dasharray="3 3" opacity=".8"/><text x="${X(opts.killMark).toFixed(1)}" y="${pad.t+10}" fill="var(--good)" font-size="10" text-anchor="middle" font-family="JetBrains Mono">致死 ${fmt(opts.killMark,1)}m</text>`:'';
+  const svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet">${grid}${kill}${killMark}<polyline points="${p.join(' ')}" fill="none" stroke="${opts.color}" stroke-width="2.5"/><g class="mc-cross" style="opacity:0"><line class="mcl" y1="${pad.t}" y2="${pad.t+ih}" stroke="#f4efdc" stroke-width="1" opacity=".5"/><circle class="mcd" r="3.5" fill="${opts.color}"/></g></svg>`;
   const box=el("div","mini-chart");
   box.innerHTML=`<div class="mini-title">${opts.title}</div><div class="mc-plot">${svg}<div class="mc-tip"></div></div>`;
   const svgEl=box.querySelector("svg"),tip=box.querySelector(".mc-tip"),cross=box.querySelector(".mc-cross"),cl=box.querySelector(".mcl"),cd=box.querySelector(".mcd");
@@ -1233,60 +1522,181 @@ function metricChart(s,opts){
 
 // the 2x2 combat curves (damage / dps / htk / ttk over distance, after hitbox+HS)
 function combatGraphs(s){
-  const hb=HITBOX.find(h=>h.id===state.hitbox).mult, hs=state.hitbox==="head"?1:HEAVYSET.find(h=>h.id===state.heavyset).mult, mul=hb*hs;
+  const w=curWeapon(), AT_RIFLES=[34,135,138]; // PTRD 1941, Panzerbüchse-39, PTRS 1941
+  const hb=state.hitbox==="head"?s.headMult:HITBOX.find(h=>h.id===state.hitbox).mult, hs=state.hitbox==="head"?1:HEAVYSET.find(h=>h.id===state.heavyset).mult, mul=hb*hs;
   const dmg=d=>dmgAtRange(s,d)*mul;
   const htk=d=>Math.max(1,Math.ceil(TARGET_HP/(dmgAtRange(s,d)*mul)));
   const ttk=d=>(htk(d)-1)*(60/s.rpm)*1000;
-  const grid=el("div","mini-grid");
-  grid.appendChild(metricChart(s,{title:"伤害",color:"var(--danger)",yAt:dmg,kill100:true,yFmt:v=>Number(v.toFixed(1)).toFixed(1)}));
-  grid.appendChild(metricChart(s,{title:"每秒伤害",color:"#e07a2f",yAt:d=>dmg(d)*s.rpm/60}));
-  grid.appendChild(metricChart(s,{title:"击杀所需命中数",color:"var(--good)",yAt:htk,stepped:true}));
-  grid.appendChild(metricChart(s,{title:"击杀时间 (ms)",color:"var(--brass)",yAt:ttk,stepped:true}));
+  const isAT=w && AT_RIFLES.includes(w.id);
+  const hasArmor=(s.armorMax>0)||(s.penMax>0);
+  const armorAvg=(s.armorMin+s.armorMax)/2, aMaxD=s.penFarRange||300;
+  const penAvg=d=>{const near=(s.penMin+s.penMax)/2, far=(s.penFarMin+s.penFarMax)/2, nr=s.penNearRange||10, fr=s.penFarRange||300;
+    return d<=nr?near:d>=fr?far:near+(far-near)*(d-nr)/(fr-nr);};
+  // 可用曲线目录，按主题分组
+  const CURVES=[
+    {id:"dmg", grp:"Infantry", short:"伤害",    title:"伤害",             color:"var(--danger)", yAt:dmg,                opts:{kill100:true,yFmt:v=>Number(v.toFixed(1)).toFixed(1)}},
+    {id:"dps", grp:"Infantry", short:"每秒伤害", title:"每秒伤害",         color:"#e07a2f",       yAt:d=>dmg(d)*s.rpm/60, opts:{}},
+    {id:"htk", grp:"Infantry", short:"命中数",   title:"击杀所需命中数",   color:"var(--good)",   yAt:htk,                opts:{stepped:true}},
+    {id:"ttk", grp:"Infantry", short:"击杀时间", title:"击杀时间 (ms)",    color:"var(--brass)",  yAt:ttk,                opts:{stepped:true}},
+  ];
+  if(hasArmor) CURVES.push(
+    {id:"admg",grp:"Armor",    short:"伤害",    title:"对装甲伤害",       color:"#c85a3f",       yAt:()=>armorAvg,       opts:{maxD:aMaxD}},
+    {id:"adps",grp:"Armor",    short:"每秒伤害", title:"对装甲DPS",       color:"#e07a2f",       yAt:()=>s.armorDPS,     opts:{maxD:aMaxD}},
+    {id:"apen",grp:"Armor",    short:"穿透",    title:"装甲穿透 (mm)",    color:"#7f95a3",       yAt:penAvg,             opts:{maxD:aMaxD}},
+  );
+  // 默认选中项，切换武器时重置
+  if(state.curveWid!==(w&&w.id)){
+    state.curveWid=w&&w.id;
+    state.curveOn = isAT ? {dmg:1,admg:1,adps:1,apen:1} : {dmg:1,dps:1,htk:1,ttk:1};
+  }
   const wrap=el("div","chartwrap");
+  wrap.appendChild(curveToggleBar(CURVES,state.curveOn,id=>{state.curveOn[id]=!state.curveOn[id];rebuildCurves();}));
   wrap.appendChild(el("div","chart-legend",`<span class="k" style="color:var(--ink-faint)">与距离 · 命中部位 ${HITBOX.find(h=>h.id===state.hitbox).label}${state.heavyset!=="none"?" · 重装 "+HEAVYSET.find(h=>h.id===state.heavyset).label:""} · 虚线 = 100 hp</span>`));
+  const grid=el("div","mini-grid");
+  const shown=CURVES.filter(c=>state.curveOn[c.id]);
+  if(shown.length) shown.forEach(c=>grid.appendChild(metricChart(s,Object.assign({title:c.title,color:c.color,yAt:c.yAt},c.opts))));
+  else grid.appendChild(el("div","curve-empty","未选择曲线 — 请在上方选择。"));
   wrap.appendChild(grid); return wrap;
+}
+// 共用开关条：步兵 / 装甲 两组曲线标签
+function curveToggleBar(catalog,sel,onToggle){
+  const bar=el("div","curve-toggles");
+  ["Infantry","Armor"].forEach(grp=>{
+    const list=catalog.filter(c=>c.grp===grp); if(!list.length) return;
+    const g=el("div","ct-group",`<span class="ct-label">${grp==="Infantry"?"步兵":grp==="Armor"?"装甲":grp}</span>`);
+    const chips=el("div","ct-chips");
+    list.forEach(c=>{
+      const on=!!sel[c.id];
+      const b=el("button","ct-chip"+(on?" on":""),`<span class="ct-dot" style="background:${on?c.color:"var(--line)"}"></span>${c.short}`);
+      b.onclick=()=>onToggle(c.id);
+      chips.appendChild(b);
+    });
+    g.appendChild(chips); bar.appendChild(g);
+  });
+  return bar;
+}
+function rebuildCurves(){
+  const C=document.getElementById("curvesCol"); if(!C||!lastStats) return;
+  C.innerHTML=""; const cw=el("div"); cw.appendChild(el("div","curves-title","伤害曲线")); cw.appendChild(combatGraphs(lastStats)); C.appendChild(cw);
+}
+// 手雷 / 地雷 / 反坦克发射器的爆炸衰减曲线（x = 距爆心米数）
+function explosiveCurves(w){
+  const a=w.defaultAmmo||{};
+  const grenMul=(GRENADIER.find(x=>x.id===state.grenadier)||{mult:1}).mult;
+  const ironMul=(IRONFIST.find(x=>x.id===state.ironFist)||{mult:1}).mult;
+  const hsMult=(HEAVYSET.find(x=>x.id===state.heavyset)||{mult:1}).mult;
+  const reload=(w.reloadtime||0)*(FASTRELOAD.find(x=>x.id===state.fastReload)||{mult:1}).mult;
+  const explDmg=Math.floor((a.explosiondamage||0)*grenMul*hsMult), radius=a.explosionradius||0;
+  const aMinD=Math.floor((a.armorExplosionMinDamage||a.armorMinDamage||0)*ironMul), aMaxD=Math.floor((a.armorExplosionMaxDamage||a.armorMaxDamage||0)*ironMul);
+  const avgArmor=(aMinD+aMaxD)/2;
+  const avgPen=((a.armorExplosionMinPenetration||a.armorMinPenetration||0)+(a.armorExplosionMaxPenetration||a.armorMaxPenetration||0))/2*1000;
+  const maxD=radius||10, falloff=r=>radius?Math.max(0,1-r/radius):1, effDmg=r=>explDmg*falloff(r);
+  const killR=(explDmg>TARGET_HP&&radius>0)?radius*(1-TARGET_HP/explDmg):0;
+  const CURVES=[];
+  if(explDmg&&radius) CURVES.push(
+    {id:"dmg", grp:"Infantry",short:"伤害",    title:"爆炸伤害",      color:"var(--danger)",yAt:r=>effDmg(r),                                      opts:{maxD,kill100:true,killMark:killR}},
+    {id:"dps", grp:"Infantry",short:"每秒伤害", title:"爆炸DPS",       color:"#e07a2f",      yAt:r=>reload>0?effDmg(r)/reload:0,                       opts:{maxD}},
+    {id:"htk", grp:"Infantry",short:"命中数",   title:"击杀所需手雷数", color:"var(--good)",  yAt:r=>effDmg(r)>0?Math.min(99,Math.ceil(TARGET_HP/effDmg(r))):99, opts:{maxD,stepped:true}},
+    {id:"ttk", grp:"Infantry",short:"击杀时间", title:"击杀时间 (ms)",  color:"var(--brass)", yAt:r=>{const h=effDmg(r)>0?Math.ceil(TARGET_HP/effDmg(r)):99;return (h-1)*reload*1000;}, opts:{maxD,stepped:true}},
+  );
+  if(avgArmor>0||avgPen>0) CURVES.push(
+    {id:"admg",grp:"Armor",   short:"伤害",    title:"对装甲伤害",     color:"#c85a3f",yAt:r=>avgArmor*falloff(r), opts:{maxD}},
+    {id:"adps",grp:"Armor",   short:"每秒伤害", title:"对装甲DPS",     color:"#e07a2f",yAt:r=>reload>0?avgArmor*falloff(r)/reload:0, opts:{maxD}},
+    {id:"apen",grp:"Armor",   short:"穿透",    title:"装甲穿透 (mm)",  color:"#7f95a3",yAt:()=>avgPen, opts:{maxD}},
+  );
+  if(state.curveWid!==w.id){ state.curveWid=w.id; state.curveOn={dmg:1,admg:1,apen:1}; } // 爆炸曲线默认选中
+  const wrap=el("div","chartwrap");
+  wrap.appendChild(curveToggleBar(CURVES,state.curveOn,id=>{state.curveOn[id]=!state.curveOn[id];rebuildExplosiveCurves();}));
+  wrap.appendChild(el("div","chart-legend",`<span class="k" style="color:var(--ink-faint)">与爆心距离${state.heavyset!=="none"?" · 重装 "+HEAVYSET.find(h=>h.id===state.heavyset).label:""} · 虚线 = 100 hp</span>`));
+  const grid=el("div","mini-grid");
+  const shown=CURVES.filter(c=>state.curveOn[c.id]);
+  if(!CURVES.length) grid.appendChild(el("div","curve-empty","该物品没有爆炸/装甲数据。"));
+  else if(shown.length) shown.forEach(c=>grid.appendChild(metricChart({rFar:maxD},Object.assign({title:c.title,color:c.color,yAt:c.yAt},c.opts))));
+  else grid.appendChild(el("div","curve-empty","未选择曲线 — 请在上方选择。"));
+  wrap.appendChild(grid); return wrap;
+}
+function rebuildExplosiveCurves(){
+  const C=document.getElementById("curvesCol"), w=curWeapon(); if(!C||!w) return;
+  C.innerHTML=""; const cw=el("div"); cw.appendChild(el("div","curves-title","爆炸衰减")); cw.appendChild(explosiveCurves(w)); C.appendChild(cw);
 }
 
 // recoil spray pattern over a mag. Shot 1 sits at the aim point (shared origin);
-// each later shot kicks up (recoilUp) and drifts (recoilRight) with a cumulative
-// variance wander, so more variance = a visibly wider, more wandering spray.
-function recoilPattern(s,n){
-  const noise=i=>((Math.sin(i*127.1+31.7)*43758.5453)%1); // deterministic, in ~[-1,1]
+// Recoil per shot = fixed (camerarecoilright, camerarecoilup) PLUS a random ±variance
+// applied to BOTH axes. Cumulated over a magazine, this gives the spray pattern.
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function recoilPattern(s,n,seed){
   const pts=[{x:0,y:0}]; let x=0,y=0;
-  for(let i=1;i<n;i++){ y+=s.recoilUp; x+= s.recoilRight + noise(i)*s.recoilVar*2.4; pts.push({x,y}); }
+  const rng = seed==null ? null : mulberry32(seed*2654435761>>>0);
+  const right = (s.recoilRightSigned!=null?s.recoilRightSigned:s.recoilRight);
+  for(let i=1;i<n;i++){
+    const vx = rng ? (rng()*2-1)*s.recoilVar : 0;   // ±variance, horizontal
+    const vy = rng ? (rng()*2-1)*s.recoilVar : 0;   // ±variance, vertical
+    x += right + vx; y += s.recoilUp + vy;
+    pts.push({x,y});
+  }
   return pts;
 }
-// stock and current are drawn as separate panels on ONE shared scale, so a bigger
-// climb or wider variance actually reads as bigger/wider instead of just rescaling.
-function recoilSVG(s,base){
-  const W=300,H=238, botY=H-30, top=26;
-  const n=Math.min(s.mag||20,25);
-  const cur=recoilPattern(s,n);
-  const changed=base && (Math.abs(s.recoilUp-base.recoilUp)>1e-4||Math.abs(s.recoilRight-base.recoilRight)>1e-4||Math.abs(s.recoilVar-base.recoilVar)>1e-4);
-  const ref=changed?recoilPattern(base,n):null;
-  const all=ref?cur.concat(ref):cur;
-  const maxX=Math.max(0.04,...all.map(p=>Math.abs(p.x))), maxY=Math.max(0.04,...all.map(p=>p.y));
-  const panelHW=changed?60:108, availH=botY-top-4;
-  const scale=Math.min(panelHW/maxX, availH/maxY); // one scale, shared by both panels
-  const panel=(pts,cx,color,label)=>{
-    const PX=x=>cx+x*scale, PY=y=>botY-y*scale;
-    let rings=""; for(let i=1;i<=3;i++)rings+=`<line x1="${cx-panelHW}" y1="${(botY-availH*i/3).toFixed(1)}" x2="${cx+panelHW}" y2="${(botY-availH*i/3).toFixed(1)}" stroke="#ffffff08"/>`;
-    const cline=`<line x1="${cx}" y1="${top}" x2="${cx}" y2="${botY}" stroke="#ffffff12"/>`;
-    const poly=`<polyline points="${pts.map(p=>PX(p.x).toFixed(1)+','+PY(p.y).toFixed(1)).join(' ')}" fill="none" stroke="${color}" stroke-width="1.6" opacity=".85"/>`;
-    const dots=pts.map((p,i)=>`<circle cx="${PX(p.x).toFixed(1)}" cy="${PY(p.y).toFixed(1)}" r="${i===0?3.6:2.3}" fill="${i===0?'var(--danger)':color}"/>`).join("");
-    const lbl=label?`<text x="${cx}" y="${top-10}" fill="${color}" font-size="11" text-anchor="middle" font-family="Oswald" letter-spacing="1">${label}</text>`:'';
-    return rings+cline+poly+dots+lbl;
-  };
-  let body;
-  if(changed){
-    body=panel(ref,78,"var(--ink-faint)","默认配置")+panel(cur,222,"var(--brass)","当前配置")
-      +`<line x1="150" y1="${top-6}" x2="150" y2="${botY+6}" stroke="#ffffff14"/>`;
-  } else {
-    body=panel(cur,150,"var(--brass)","");
+// Calibrated from in-game measurement: StG44 (no mods), full 30-round mag, first→last
+// bullet ≈ 4.5 m at 10 m. That fixes recoil-units → metres. Each weapon auto-fits the
+// panel (so low-recoil guns stay readable) and the axis is labelled in real metres.
+const REC_M_PER_UNIT_10M=0.10776, REC_REF_DIST=10;
+function recoilSVG(s,base,mode){
+  mode=mode||"example";
+  const W=290,H=250, top=30, botY=H-30, leftPad=34;
+  const w=curWeapon();
+  const n=Math.min(s.mag||20,30), C=REC_M_PER_UNIT_10M;
+  const d=state.spreadRange, Cd=C*d/10;                     // recoil-units → metres at the SELECTED distance
+  const rSign=v=>(v.recoilRightSigned!=null?v.recoilRightSigned:v.recoilRight);
+  const mean=recoilPattern(s,n,null);
+  const sprays=[1,2,3,4].map(sd=>recoilPattern(s,n,sd));
+  const changed=base && (Math.abs(s.recoilUp-base.recoilUp)>1e-4||Math.abs(rSign(s)-rSign(base))>1e-4||Math.abs(s.recoilVar-base.recoilVar)>1e-4);
+  const baseMean=changed?recoilPattern(base,n,null):null;
+  const allRec=[...mean,...sprays.flat(),...(baseMean||[])];
+  const topU=Math.max(0,...allRec.map(p=>p.y));             // cumulative climb in recoil-units (distance-independent)
+  const boltAction=w && w.weaponcategoryid===12 && w.id!==138, single=n<=1, negligibleRecoil=topU<1.5; // id 138 = PTRS 1941 (semi-auto) → keep its pattern
+  const noPattern=boltAction||single||negligibleRecoil;
+  const noPatLabel=single?"单发 — 无扫射弹道":boltAction?"栓动 — 每次一发":"后坐力可忽略";
+  const topM=topU*Cd, maxXM=Math.max(0,...allRec.map(p=>Math.abs(p.x)*Cd));
+  const CF=0.42, soldHeadTop=CF*1.8, soldFeet=-(1-CF)*1.8;  // 1.8 m soldier, chest = aim = 0
+  const yHi=Math.max(noPattern?0:topM,soldHeadTop), yLo=soldFeet;
+  const availH=botY-top, panelHW=(W-leftPad-10)/2, halfW=Math.max(0.28,maxXM);
+  const scale=Math.min(availH/(yHi-yLo), panelHW/halfW);
+  const cx=leftPad+(W-leftPad-8)/2, chestY=top+yHi*scale;
+  const PXu=p=>cx+p.x*Cd*scale, PYu=p=>chestY-p.y*Cd*scale, PYm=m=>chestY-m*scale;
+  // axis: title + baseline + nice rounded metre ticks at the selected distance
+  let rings=`<text x="6" y="15" fill="var(--brass-dim)" font-size="10" font-family="Oswald" letter-spacing=".05em">枪口上抬 · 距离 ${d} m</text>`
+    +`<line x1="${leftPad}" y1="${chestY.toFixed(1)}" x2="${W-8}" y2="${chestY.toFixed(1)}" stroke="#ffffff14"/>`
+    +`<text x="${leftPad-6}" y="${(chestY+3).toFixed(1)}" fill="var(--ink-faint)" font-size="10" text-anchor="end" font-family="JetBrains Mono">0</text>`;
+  if(!noPattern){
+    const step=niceStep(Math.max(topM,0.1),4), dec=step>=1?0:(step<0.1?2:1);
+    for(let mv=step; mv<=topM+1e-9; mv+=step){ const yy=PYm(mv); if(yy<top) break;
+      rings+=`<line x1="${leftPad}" y1="${yy.toFixed(1)}" x2="${W-8}" y2="${yy.toFixed(1)}" stroke="#ffffff08"/>`
+        +`<text x="${leftPad-6}" y="${(yy+3).toFixed(1)}" fill="var(--ink-faint)" font-size="10" text-anchor="end" font-family="JetBrains Mono">${mv.toFixed(dec)}</text>`;
+    }
   }
-  const foot=`<text x="10" y="${botY+16}" fill="var(--ink-faint)" font-size="10" font-family="JetBrains Mono"><tspan fill="var(--danger)">●</tspan> 第1发 = 瞄准点 · 弹道向上攀升</text>`;
+  const line=(pts,color,width,op,dash,dots)=>{
+    let o=`<polyline points="${pts.map(p=>PXu(p).toFixed(1)+','+PYu(p).toFixed(1)).join(' ')}" fill="none" stroke="${color}" stroke-width="${width}" opacity="${op}"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+    if(dots) o+=pts.filter((_,i)=>i%2===0).map(p=>`<circle cx="${PXu(p).toFixed(1)}" cy="${PYu(p).toFixed(1)}" r="2" fill="${color}" opacity="${op}"/>`).join("");
+    return o;
+  };
+  let body=rings+refSoldier(cx,chestY,scale);
+  if(noPattern){
+    body+=`<circle cx="${cx}" cy="${chestY.toFixed(1)}" r="4" fill="var(--danger)"/>`
+      +`<text x="${cx}" y="${(chestY-12).toFixed(1)}" fill="var(--ink-dim)" font-size="11" text-anchor="middle" font-family="JetBrains Mono">${single?"单发 — 无扫射弹道":boltAction?"栓动 — 每次一发":"后坐力可忽略"}</text>`;
+  } else {
+    if(mode==="example"){
+      body+=sprays.map(sp=>line(sp,"var(--brass)",1.4,".8",null,false)).join("");
+      body+=line(mean,"var(--ink-faint)",1.2,".5","4 3",false);
+    } else {
+      if(baseMean) body+=line(baseMean,"var(--ink-faint)",1.3,".55","4 3",false);
+      body+=line(mean,"var(--brass)",1.9,".95",null,true);
+    }
+    body+=`<circle cx="${cx}" cy="${chestY.toFixed(1)}" r="3.4" fill="var(--danger)"/>`;
+  }
+  const legend=noPattern?"● 瞄准点":(mode==="example"?"● 瞄准 · 线=每次扫射 · 虚线=平均":("● 瞄准 · 线=平均"+(changed?" · 灰色=默认配置":"")));
+  const foot=`<text x="${cx}" y="${botY+18}" fill="var(--ink-faint)" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono">${legend}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet">${body}${foot}</svg>`
-    + `<div class="rc-note">${n} shots · ↑${fmt(s.recoilUp,2)} ↔${fmt(s.recoilRight,2)} ±${fmt(s.recoilVar,2)}</div>`;
+    + `<div class="rc-note">一弹匣内枪口上抬 · 距离 ${d} m · 人形高 1.8 m</div>`;
 }
 
 /* compare table */
@@ -1316,7 +1726,8 @@ function renderTable(){
     const fac=FACTIONS[w.factiontemplateid]||{color:"#888"}, r=el("tr");
     TCOLS.forEach(c=>{let v=c.get(w,s);
       if(c.k==="name")v=`<span class="faction-dot" style="background:${fac.color}"></span>${v}`;
-      else v=fmt(v,(c.k==="dmgNear"||c.k==="rFar"||c.k==="cone")?(c.k==="cone"?3:1):0);
+      else if(c.k==="cone")v="0 <small>("+fmt(s.cone,3)+")</small>";
+      else v=fmt(v,(c.k==="dmgNear"||c.k==="rFar")?1:0);
       r.appendChild(el("td",null,v));});
     r.onclick=()=>selectWeapon(w.id); tb.appendChild(r);
   });
@@ -1327,31 +1738,166 @@ function renderTable(){
 const VS_PALETTE=["#c9a24b","#c85a3f","#7f95a3"];
 const stockOf=w=>compute(w,{ammoId:w.defaultAmmo.id,modIds:[],hitbox:"torso",heavyset:"none",stance:"aim"});
 
+const FAC_SHORT={1:"美",2:"德",3:"苏",0:"杂项"};
 function weaponPicker(idx,entry,allowNone){
-  const sel=el("select","vs-pick");
-  if(allowNone){const o=el("option",null,"— 无 —");o.value="";if(!entry)o.selected=true;sel.appendChild(o);}
-  const groups={};
-  WEAPONS.forEach(w=>{const fk=(FACTIONS[w.factiontemplateid]||{}).name||("Faction "+w.factiontemplateid);(groups[fk] ??= []).push(w);});
-  Object.keys(groups).sort().forEach(fk=>{
-    const og=el("optgroup"); og.label=fk;
-    groups[fk].sort((a,b)=>a.name.localeCompare(b.name)).forEach(w=>{
-      const o=el("option",null,w.name);o.value=w.id;if(entry&&w.id===entry.wid)o.selected=true;og.appendChild(o);});
-    sel.appendChild(og);
+  const catOrd=lbl=>{const e=Object.values(CAT_MERGE).find(x=>x.label===lbl);return e?e.order:99;};
+  const cur=entry?WEAPONS.find(w=>w.id===entry.wid):null;
+  const pick=w=>{ state.versus[idx]=w?{wid:w.id,ammoId:w.defaultAmmo.id,modIds:[]}:null; renderVersus(); };
+  const tree={}; WEAPONS.forEach(w=>{const fid=w.factiontemplateid, ck=catName(w);((tree[fid] ??= {})[ck] ??= []).push(w);});
+  const facOrder=[1,2,3,0].filter(fid=>tree[fid]);
+
+  const wrap=el("div","vs-picker");
+  const btn=el("button","vs-pick-btn",`<span class="vs-pick-name">${cur?cur.name:"— 选择武器 —"}</span><span class="vs-caret">▾</span>`);
+  const menu=el("div","vs-menu");
+  const search=el("input","vs-search"); search.type="text"; search.placeholder="搜索武器…"; search.setAttribute("autocomplete","off");
+  const casc=el("div","vs-casc"), results=el("div","vs-results");
+  menu.appendChild(search); menu.appendChild(casc); menu.appendChild(results);
+  wrap.appendChild(btn); wrap.appendChild(menu);
+
+  // ---- 级联菜单（悬停）----
+  const facCol=el("ul","vs-col"), catCol=el("ul","vs-col"), wpnCol=el("ul","vs-col");
+  casc.appendChild(facCol); casc.appendChild(catCol); casc.appendChild(wpnCol);
+  const clearHot=col=>[...col.children].forEach(c=>c.classList.remove("hot"));
+  const fillWpns=(fid,ck)=>{ wpnCol.innerHTML="";
+    tree[fid][ck].slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(w=>{
+      const li=el("li","vs-item fac-"+w.factiontemplateid+(cur&&cur.id===w.id?" sel":""),w.name);
+      li.onmouseenter=()=>{clearHot(wpnCol);li.classList.add("hot");}; li.onclick=()=>pick(w); wpnCol.appendChild(li);
+    }); position(); };
+  const fillCats=fid=>{ catCol.innerHTML=""; wpnCol.innerHTML="";
+    Object.keys(tree[fid]).sort((a,b)=>catOrd(a)-catOrd(b)||a.localeCompare(b)).forEach(ck=>{
+      const li=el("li","vs-item vs-sub",`${ck}<span class="vs-arr">▸</span>`);
+      li.onmouseenter=()=>{clearHot(catCol);li.classList.add("hot");fillWpns(fid,ck);}; catCol.appendChild(li);
+    }); position(); };
+  facOrder.forEach(fid=>{
+    const li=el("li","vs-item vs-sub fac-"+fid,`<span class="vs-flabel"><span class="vs-fdot" style="background:${(FACTIONS[fid]||{}).color}"></span>${FAC_SHORT[fid]||fid}</span><span class="vs-arr">▸</span>`);
+    li.onmouseenter=()=>{clearHot(facCol);li.classList.add("hot");fillCats(fid);}; facCol.appendChild(li);
   });
-  sel.onchange=()=>{
-    if(!sel.value){state.versus[idx]=null;}
-    else{const w=WEAPONS.find(x=>x.id===+sel.value);state.versus[idx]={wid:w.id,ammoId:w.defaultAmmo.id,modIds:[]};}
-    renderVersus();
+  if(allowNone){ const none=el("li","vs-item vs-none","— 无 —"); none.onmouseenter=()=>{clearHot(facCol);catCol.innerHTML="";wpnCol.innerHTML="";position();}; none.onclick=()=>pick(null); facCol.appendChild(none); }
+
+  // ---- flat list (click / search): all weapons grouped by faction ----
+  const renderFlat=q=>{ results.innerHTML="";
+    if(allowNone){ const none=el("div","vs-item vs-none","— 无 —"); none.onclick=()=>pick(null); results.appendChild(none); }
+    const list=WEAPONS.filter(w=>!q||w.name.toLowerCase().includes(q));
+    if(!list.length){ results.appendChild(el("div","vs-empty","无匹配结果")); return; }
+    facOrder.forEach(fid=>{
+      const fw=list.filter(w=>w.factiontemplateid===fid); if(!fw.length)return;
+      results.appendChild(el("div","vs-fhead",FAC_SHORT[fid]||fid));
+      fw.sort((a,b)=>catOrd(catName(a))-catOrd(catName(b))||a.name.localeCompare(b.name)).forEach(w=>{
+        const li=el("div","vs-item fac-"+w.factiontemplateid+(cur&&cur.id===w.id?" sel":""),`${w.name}<span class="vs-tag">${catName(w)}</span>`);
+        li.onclick=()=>pick(w); results.appendChild(li);
+      });
+    });
   };
-  return sel;
+
+  // ---- positioning (fixed, escapes the scroll container's clipping) ----
+  function position(){
+    const r=btn.getBoundingClientRect();
+    menu.style.minWidth=r.width+"px";
+    const mw=menu.offsetWidth, mh=menu.offsetHeight, pad=8;
+    let left=r.left; if(left+mw>innerWidth-pad) left=Math.max(pad,innerWidth-pad-mw);
+    let top=r.bottom+4; if(top+mh>innerHeight-pad) top=Math.max(pad,r.top-4-mh);
+    menu.style.left=left+"px"; menu.style.top=top+"px";
+  }
+  let openT=null, closeT=null, mode=null;
+  const reposition=()=>{ if(wrap.classList.contains("open")) position(); };
+  const openCasc=()=>{ mode="casc"; search.style.display="none"; casc.style.display="flex"; results.style.display="none"; wrap.classList.add("open"); position(); };
+  const openFlat=()=>{ mode="flat"; search.style.display="block"; casc.style.display="none"; results.style.display="block"; renderFlat(""); wrap.classList.add("open"); position(); search.focus(); };
+  const hide=()=>{ wrap.classList.remove("open"); mode=null; search.value=""; };
+  wrap.onmouseenter=()=>{ clearTimeout(closeT); if(mode!=="flat") openT=setTimeout(openCasc,120); };
+  wrap.onmouseleave=()=>{ clearTimeout(openT); closeT=setTimeout(hide,180); };
+  btn.onclick=e=>{ e.preventDefault(); clearTimeout(openT); openFlat(); };
+  search.onclick=e=>e.stopPropagation();
+  search.oninput=()=>{ mode="flat"; casc.style.display="none"; results.style.display="block"; renderFlat(search.value.trim().toLowerCase()); position(); };
+  addEventListener("scroll",reposition,true); addEventListener("resize",reposition);
+  return wrap;
 }
+
+// ---- Quick loadout presets (infantry compare) ----
+// Each preset is a scalar objective scored off compute(); the solver brute-forces every
+// ammo × per-category mod combination (≤4500 for any weapon) and keeps the best, so it's
+// exact and needs no hand-coded factor math. dir:+1 maximise, -1 minimise.
+const VS_PRESETS=[
+  {id:"stock", label:"默认"},
+  {id:"rof",    label:"最大射速",    dir:+1, score:s=>s.rpm},
+  {id:"dps",    label:"最大DPS",    dir:+1, score:s=>s.dpsNear},  // close-range damage × RoF
+  {id:"control",label:"最大操控",dir:-1, score:s=>s.recoilUp+s.recoilRight+s.recoilVar}, // all recoil weighted equally
+];
+function vsBaseCfg(){return {hitbox:state.vs.hitbox,heavyset:state.vs.heavyset,fastReload:state.vs.fastReload,ironFist:state.vs.ironFist,grenadier:state.vs.grenadier,stance:state.vs.stance};}
+function vsPresetOf(e){ if(!e) return null; if(e.preset) return e.preset; const w=WEAPONS.find(x=>x.id===e.wid); return (w && (e.modIds||[]).length===0 && e.ammoId===w.defaultAmmo.id) ? "stock" : "custom"; }
+function vsActivePreset(){ const es=state.versus.filter(Boolean); if(!es.length) return null; const p=vsPresetOf(es[0]); return es.every(e=>vsPresetOf(e)===p)?p:null; }
+// find the ammo+mods that optimise a preset's objective for one weapon
+function presetLoadout(w,preset,baseCfg){
+  if(preset.id==="stock") return {ammoId:w.defaultAmmo.id,modIds:[]};
+  const cats={}; (w.modifiers||[]).forEach(m=>{(cats[m.weaponModCategoryId] ??= []).push(m);});
+  const optLists=Object.keys(cats).map(cid=>[null,...cats[cid]]); // null = Stock for that slot
+  const ammos=[w.defaultAmmo,...(w.ammunition||[])];
+  let best=null;
+  const consider=(modIds)=>{
+    for(const a of ammos){
+      const s=compute(w,Object.assign({},baseCfg,{ammoId:a.id,modIds}));
+      const val=preset.dir*preset.score(s);
+      // tiebreak among equal objectives: fewer mods, then default ammo, then cheaper
+      const tb=modIds.length + (a.id!==w.defaultAmmo.id?0.5:0) + (s.buy||0)*1e-7;
+      if(!best || val>best.val+1e-9 || (Math.abs(val-best.val)<1e-9 && tb<best.tb-1e-12))
+        best={val,tb,ammoId:a.id,modIds:modIds.slice()};
+    }
+  };
+  const rec=(ci,chosen)=>{ if(ci===optLists.length){consider(chosen.filter(Boolean).map(m=>m.id));return;}
+    for(const opt of optLists[ci]){chosen.push(opt);rec(ci+1,chosen);chosen.pop();} };
+  rec(0,[]);
+  return best?{ammoId:best.ammoId,modIds:best.modIds}:{ammoId:w.defaultAmmo.id,modIds:[]};
+}
+function applyPreset(preset,slotIdx){
+  const base=vsBaseCfg();
+  const targets = slotIdx==null ? [0,1,2].filter(i=>state.versus[i]) : [slotIdx];
+  targets.forEach(i=>{const e=state.versus[i]; if(!e)return; const w=WEAPONS.find(x=>x.id===e.wid); if(!w)return;
+    const r=presetLoadout(w,preset,base); e.ammoId=r.ammoId; e.modIds=r.modIds; e.preset=preset.id;});
+  renderVersus();
+}
+// copy one slot's ammo + mods onto the other filled slots, mapped by mod id → (category+name)
+function copyLoadoutToOthers(srcIdx){
+  const src=state.versus[srcIdx]; if(!src)return; const ws=WEAPONS.find(x=>x.id===src.wid); if(!ws)return;
+  const srcMods=(ws.modifiers||[]).filter(m=>(src.modIds||[]).includes(m.id));
+  const srcAmmo=[ws.defaultAmmo,...(ws.ammunition||[])].find(a=>a.id===src.ammoId)||ws.defaultAmmo;
+  let matched=0,asked=0,slots=0;
+  [0,1,2].forEach(i=>{ if(i===srcIdx)return; const e=state.versus[i]; if(!e)return; const wt=WEAPONS.find(x=>x.id===e.wid); if(!wt)return;
+    slots++; const tMods=wt.modifiers||[]; const newIds=[];
+    srcMods.forEach(sm=>{ asked++;
+      let t=tMods.find(m=>m.id===sm.id) || tMods.find(m=>m.weaponModCategoryId===sm.weaponModCategoryId && m.name===sm.name);
+      if(t){newIds.push(t.id);matched++;}
+    });
+    e.modIds=newIds;
+    const tAmmos=[wt.defaultAmmo,...(wt.ammunition||[])];
+    const ta=tAmmos.find(a=>a.id===srcAmmo.id)||tAmmos.find(a=>a.name===srcAmmo.name);
+    if(ta)e.ammoId=ta.id;
+    e.preset="custom";
+  });
+  renderVersus();
+  const unm=asked-matched;
+  vsToast("已将 "+ws.name+" 的配装复制到 "+slots+" 个槽位"+(unm>0?(" — "+unm+" 个模组无匹配（保持默认）"):""));
+}
+let vsToastTimer=null;
+function vsToast(msg){ let t=$("#vsToast"); if(!t){t=el("div","vs-toast");t.id="vsToast";document.body.appendChild(t);} t.textContent=msg; t.classList.add("show"); clearTimeout(vsToastTimer); vsToastTimer=setTimeout(()=>t.classList.remove("show"),2800); }
 
 // per-column ammo + attachment controls
 function columnConfig(idx,w,entry){
   const box=el("div","vs-config");
+  // preset picker + copy-to-others toolbar
+  const tools=el("div","vs-cfgtools");
+  const psel=el("select","vs-pick2 vs-presetsel");
+  VS_PRESETS.forEach(p=>{const o=el("option",null,p.label);o.value=p.id;psel.appendChild(o);});
+  const custO=el("option",null,"自定义");custO.value="custom";psel.appendChild(custO);
+  psel.value=vsPresetOf(entry);
+  psel.onchange=()=>{ if(psel.value==="custom"){psel.value=vsPresetOf(entry);return;} const p=VS_PRESETS.find(x=>x.id===psel.value); applyPreset(p,idx); };
+  tools.appendChild(psel);
+  const cp=el("button","vs-copybtn",null); cp.innerHTML="复制 →"; cp.title="将此武器的弹药与模组复制到其他槽位";
+  if(state.versus.filter(Boolean).length<2) cp.disabled=true;
+  cp.onclick=()=>copyLoadoutToOthers(idx);
+  tools.appendChild(cp);
+  box.appendChild(tools);
   const asel=el("select","vs-pick2");
   [w.defaultAmmo,...(w.ammunition||[])].forEach((a,i)=>{const o=el("option",null,a.name+(i===0?" (默认)":""));o.value=a.id;if(a.id===entry.ammoId)o.selected=true;asel.appendChild(o);});
-  asel.onchange=()=>{entry.ammoId=+asel.value;renderVersus();};
+  asel.onchange=()=>{entry.ammoId=+asel.value;entry.preset="custom";renderVersus();};
   box.appendChild(asel);
   const cats={}; (w.modifiers||[]).forEach(m=>{(cats[m.weaponModCategoryId] ??= []).push(m);});
   // same in-game order as the data sheet: Sight, Trigger, Bolt/Spring, Barrel (ammo is above)
@@ -1363,7 +1909,7 @@ function columnConfig(idx,w,entry){
     const sel=el("select","vs-pick2");
     const none=el("option",null,(MOD_CATEGORIES[cid]||("改装 "+cid))+": 默认");none.value="";sel.appendChild(none);
     cats[cid].forEach(m=>{const o=el("option",null,m.name);o.value=m.id;if(entry.modIds.includes(m.id))o.selected=true;sel.appendChild(o);});
-    sel.onchange=()=>{const ids=cats[cid].map(m=>m.id);entry.modIds=entry.modIds.filter(id=>!ids.includes(id));if(sel.value)entry.modIds.push(+sel.value);renderVersus();};
+    sel.onchange=()=>{const ids=cats[cid].map(m=>m.id);entry.modIds=entry.modIds.filter(id=>!ids.includes(id));if(sel.value)entry.modIds.push(+sel.value);entry.preset="custom";renderVersus();};
     box.appendChild(sel);
   });
   return box;
@@ -1386,13 +1932,12 @@ const VS_GROUPS=[
     {label:"战场维护",unit:"",better:"down",get:(w,s)=>s.fml,dd:0,disp:(w,s)=>fmtMMSS(s.fml)},
   ]},
   {title:"伤害",rows:[
-    {label:"射速",unit:"rpm",better:"up",get:(w,s)=>s.rpm,dd:0},
     {label:"有效伤害",unit:"hp",better:"up",get:(w,s)=>s.effNear,dd:1,disp:(w,s)=>fmt(s.effNear,1)+" → "+fmt(s.effFar,1)},
+    {label:"射速",unit:"rpm",better:"up",get:(w,s)=>s.rpm,dd:0},
     {label:"每秒伤害",unit:"hp/s",better:"up",get:(w,s)=>s.dpsNear,dd:0,disp:(w,s)=>fmt(s.dpsNear)+" → "+fmt(s.dpsFar)},
     {label:"击杀所需命中数",better:"down",get:(w,s)=>s.htkNear,dd:0,disp:(w,s)=>fmt(s.htkNear)+" → "+fmt(s.htkFar)},
     {label:"击杀时间",unit:"ms",better:"down",get:(w,s)=>s.ttkNear,dd:0,disp:(w,s)=>fmt(s.ttkNear)+" → "+fmt(s.ttkFar)},
-    {label:"弹匣容量",unit:"发",better:"up",get:(w,s)=>s.mag,dd:0},
-    {label:"携带弹匣数",better:"up",get:(w,s)=>s.mags,dd:0},
+    {label:"弹药",unit:"",better:"up",get:(w,s)=>s.mag+Math.max(0,s.mags-1)*s.mag,disp:(w,s)=>`${s.mag}/${Math.max(0,s.mags-1)*s.mag}`},
     {label:"换弹",unit:"s",better:"down",get:(w,s)=>s.reload,dd:2},
     {label:"射程",unit:"m",better:"up",get:(w,s)=>s.rNear,dd:0,disp:(w,s)=>fmt(s.rNear,0)+" → "+fmt(s.rFar,0)},
     {label:"最大射程",unit:"m",better:"up",get:(w,s)=>s.rMax,dd:0},
@@ -1406,7 +1951,7 @@ const VS_GROUPS=[
     {label:"穿透有效射程",unit:"m",better:"up",get:(w,s)=>s.penFarRange,dd:0,disp:(w,s)=>fmt(s.penNearRange)+"–"+fmt(s.penFarRange)},
   ]},
   {title:"操控",rows:[
-    {label:"武器散布",unit:"°",better:"down",get:(w,s)=>s.cone,dd:3},
+    {label:"武器散布",unit:"",better:"down",get:(w,s)=>s.cone,dd:3,disp:(w,s)=>`0 <small>(${fmt(s.cone,3)}°)</small>`},
     {label:"后坐力↑ / ↔",better:"down",get:(w,s)=>s.recoilUp,dd:3,disp:(w,s)=>fmt(s.recoilUp,3)+" / "+fmt(s.recoilRight,3)},
     {label:"后坐力散布",better:"down",get:(w,s)=>s.recoilVar,dd:3},
     {label:"每一发散布增长",better:"down",get:(w,s)=>s.bloom,dd:2},
@@ -1446,18 +1991,26 @@ function renderVersus(){
     if(!entry)return null; const w=WEAPONS.find(x=>x.id===entry.wid); if(!w)return null;
     const s=compute(w,{ammoId:entry.ammoId,modIds:entry.modIds,hitbox:state.vs.hitbox,heavyset:state.vs.heavyset,fastReload:state.vs.fastReload,ironFist:state.vs.ironFist,grenadier:state.vs.grenadier,stance:state.vs.stance});
     s.fml=fmlSeconds(w,entry.ammoId,entry.modIds,0);
-    return {w,entry,color:VS_PALETTE[i],s};
+    return {w,entry,idx:i,color:VS_PALETTE[i],s};
   }).filter(Boolean);
+  const slots=[0,1,2].map(i=>cols.find(c=>c.idx===i)||null); // keep each weapon in its own column position
 
   // 2) picker header (its own fixed-layout table so columns line up with the panels below)
   const mkCg=()=>{const cg=el("colgroup");cg.appendChild(el("col","vs-col-lbl"));[0,1,2].forEach(()=>cg.appendChild(el("col","vs-col")));return cg;};
   const headTable=el("table","vs-table vs-headtable"); headTable.appendChild(mkCg());
-  const thead=el("thead"), htr=el("tr"); htr.appendChild(el("th","vs-lbl",""));
+  const thead=el("thead"), htr=el("tr");
+  // quick-loadout presets live in the otherwise-empty label-column header cell (left of the pickers)
+  const ldTh=el("th","vs-lbl vs-ldcell");
+  const ldStack=el("div","vs-ldstack");
+  ldStack.appendChild(el("div","vs-ldlbl","快速配装"));
+  const curAll=vsActivePreset(), anyFilled=state.versus.some(Boolean);
+  VS_PRESETS.forEach(p=>{const b=el("button","vs-ldchip"+(curAll===p.id?" on":""),p.label); if(!anyFilled)b.disabled=true; b.onclick=()=>applyPreset(p,null); ldStack.appendChild(b);});
+  ldTh.appendChild(ldStack); htr.appendChild(ldTh);
   [0,1,2].forEach(i=>{
     const entry=state.versus[i], th=el("th","vs-head");
     const top=el("div","vs-picktop");
     const dot=el("span","vs-dot"); dot.style.background=VS_PALETTE[i]; top.appendChild(dot);
-    top.appendChild(weaponPicker(i,entry,i===2));
+    top.appendChild(weaponPicker(i,entry,true));
     th.appendChild(top);
     if(entry){const w=WEAPONS.find(x=>x.id===entry.wid); if(w)th.appendChild(columnConfig(i,w,entry));}
     htr.appendChild(th);
@@ -1487,13 +2040,13 @@ function renderVersus(){
         const tr=el("tr","vs-row"); tr.appendChild(el("td","vs-lbl",row.label));
         let best=null;
         if(!row.text){const vals=cols.map(c=>row.get(c.w,c.s));best=row.better==="up"?Math.max(...vals):Math.min(...vals);}
-        cols.forEach(c=>{
+        slots.forEach(c=>{
+          if(!c){tr.appendChild(el("td","vs-empty",""));return;}
           const v=row.get(c.w,c.s), td=el("td");
           if(row.text){td.textContent=v;td.classList.add("vs-text");}
           else{td.innerHTML=(row.disp?row.disp(c.w,c.s):fmt(v,row.dd))+(row.unit?` <small>${row.unit}</small>`:"");if(Math.abs(v-best)<1e-6)td.classList.add("vs-win");}
           tr.appendChild(td);
         });
-        for(let k=cols.length;k<3;k++)tr.appendChild(el("td","vs-empty",""));
         tb.appendChild(tr);
       });
       gt.appendChild(tb); panel.appendChild(gt);
@@ -1505,13 +2058,28 @@ function renderVersus(){
   const sers=cols.map(c=>({name:c.w.name,color:c.color,s:c.s}));
   const charts=el("div","vs-charts");
   charts.appendChild(el("div","curves-title","伤害曲线"));
+  const VS_CAT=[
+    {id:"damage",grp:"Infantry",short:"伤害",    title:"伤害",              color:"var(--danger)",mode:"damage"},
+    {id:"blast", grp:"Infantry",short:"爆炸",    title:"爆炸伤害",          color:"var(--danger)",mode:"blast"},
+    {id:"dps",   grp:"Infantry",short:"每秒伤害", title:"每秒伤害",         color:"#e07a2f",      mode:"dps"},
+    {id:"htk",   grp:"Infantry",short:"命中数",   title:"击杀所需命中数",   color:"var(--good)",  mode:"htk"},
+    {id:"ttk",   grp:"Infantry",short:"击杀时间", title:"击杀时间 (ms)",    color:"var(--brass)", mode:"ttk"},
+    {id:"admg",  grp:"Armor",   short:"伤害",    title:"对装甲伤害",       color:"#c85a3f",      mode:"admg"},
+    {id:"adps",  grp:"Armor",   short:"每秒伤害", title:"对装甲DPS",       color:"#e07a2f",      mode:"adps"},
+    {id:"apen",  grp:"Armor",   short:"穿透",    title:"装甲穿透 (mm)",    color:"#7f95a3",      mode:"apen"},
+  ];
+  const vsHasArmor=sers.some(x=>x.s.armorMax>0||x.s.penMax>0), vsHasBlast=sers.some(x=>x.s.explRadius>0);
+  const vsCat=VS_CAT.filter(c=>(c.id!=="blast"||vsHasBlast)&&(c.grp!=="Armor"||vsHasArmor));
+  if(!state.vs.curveOn) state.vs.curveOn={damage:1,ttk:1};
+  charts.appendChild(curveToggleBar(vsCat,state.vs.curveOn,id=>{state.vs.curveOn[id]=!state.vs.curveOn[id];renderVersus();}));
   const box=el("div","chartwrap");
   box.appendChild(el("div","chart-legend",
     sers.map(x=>`<span class="k"><span class="sw" style="background:${x.color}"></span>${x.name}</span>`).join("")+
     `<span class="k" style="color:var(--ink-faint)">与距离 · 命中部位 ${HITBOX.find(h=>h.id===state.vs.hitbox).label}${state.vs.heavyset!=="none"?" · 重装 "+HEAVYSET.find(h=>h.id===state.vs.heavyset).label:""}</span>`));
   const grid=el("div","mini-grid");
-  grid.appendChild(versusChart(sers,{mode:"damage",title:"伤害"}));
-  grid.appendChild(versusChart(sers,{mode:"ttk",title:"击杀时间 (ms)"}));
+  const vsShown=vsCat.filter(c=>state.vs.curveOn[c.id]);
+  if(vsShown.length) vsShown.forEach(c=>grid.appendChild(versusChart(sers,{mode:c.mode,title:c.title})));
+  else grid.appendChild(el("div","curve-empty","未选择曲线 — 请在上方选择。"));
   box.appendChild(grid); charts.appendChild(box);
   area.appendChild(charts);
   host.appendChild(area);
@@ -1519,44 +2087,53 @@ function renderVersus(){
 
 function versusChart(series,opts={}){
   const mode=opts.mode||"damage";
-  const hb=HITBOX.find(h=>h.id===state.vs.hitbox).mult, hs=state.vs.hitbox==="head"?1:HEAVYSET.find(h=>h.id===state.vs.heavyset).mult, mul=hb*hs;
-  // metric per series at distance d
+  const hbOther=HITBOX.find(h=>h.id===state.vs.hitbox).mult, hsBadge=state.vs.hitbox==="head"?1:HEAVYSET.find(h=>h.id===state.vs.heavyset).mult;
+  const mulOf=s=>(state.vs.hitbox==="head"?(s.headMult||hbOther):hbOther)*hsBadge; // per-weapon head mult
+  const CFG={damage:{step:false,unit:"",kill:true},dps:{step:false,unit:""},htk:{step:true,unit:""},ttk:{step:true,unit:" ms"},admg:{step:false,unit:""},adps:{step:false,unit:""},apen:{step:false,unit:" mm"},blast:{step:false,unit:"",kill:true}};
+  const cfg=CFG[mode]||CFG.damage;
+  const penAvg=(s,d)=>{const near=(s.penMin+s.penMax)/2,far=(s.penFarMin+s.penFarMax)/2,nr=s.penNearRange||10,fr=s.penFarRange||300;return d<=nr?near:d>=fr?far:near+(far-near)*(d-nr)/(fr-nr);};
   const valAt=(s,d)=>{
-    if(mode==="damage")return dmgAtRange(s,d);
-    const per=dmgAtRange(s,d)*mul;
-    const htk=Math.max(1,Math.ceil(TARGET_HP/per));
-    return (htk-1)*(60/s.rpm)*1000; // ms
+    const mul=mulOf(s), per=dmgAtRange(s,d)*mul;
+    switch(mode){
+      case "damage": return per;
+      case "dps": return per*s.rpm/60;
+      case "htk": return Math.max(1,Math.ceil(TARGET_HP/per));
+      case "ttk": return (Math.max(1,Math.ceil(TARGET_HP/per))-1)*(60/s.rpm)*1000;
+      case "admg": return (s.armorMin+s.armorMax)/2;
+      case "adps": return s.armorDPS;
+      case "apen": return penAvg(s,d);
+      case "blast": return (s.explRadius>0)?s.effBlast*Math.max(0,1-d/s.explRadius):0; // d = metres from blast centre
+    }
+    return 0;
   };
   const W=396,H=214,pad={l:42,r:8,t:10,b:24}, iw=W-pad.l-pad.r, ih=H-pad.t-pad.b;
-  const rawMaxD=Math.max(...series.map(x=>x.s.rFar))*1.4;
-  const xStep=niceStep(Math.max(rawMaxD,60),6), maxD=Math.ceil(rawMaxD/xStep)*xStep;
-  // peak across all series over the plotted range
+  const isArmor=mode==="admg"||mode==="adps"||mode==="apen", isBlast=mode==="blast";
+  const rawMaxD=isBlast?Math.max(0.5,...series.map(x=>x.s.explRadius||0)):isArmor?(Math.max(...series.map(x=>x.s.penFarRange||300))):(Math.max(...series.map(x=>x.s.rFar))*1.4);
+  const xStep=niceStep(Math.max(rawMaxD,isBlast?2:60),6), maxD=Math.ceil(rawMaxD/xStep)*xStep;
   let peak=0; series.forEach(x=>{for(let d=0;d<=maxD;d+=maxD/60)peak=Math.max(peak,valAt(x.s,d));});
   const yStep=mode==="damage"?Math.max(10,niceStep(Math.max(peak,10),5)):niceStep(Math.max(peak,1),5);
   const yMax=Math.max(yStep,Math.ceil(peak/yStep)*yStep);
   const X=d=>pad.l+(d/maxD)*iw, Y=v=>pad.t+ih-(Math.min(v,yMax)/yMax)*ih;
+  const ydec=yStep>=1?0:1;
   let grid="";
-  for(let v=0;v<=yMax+0.001;v+=yStep)grid+=`<line x1="${pad.l}" y1="${Y(v)}" x2="${W-pad.r}" y2="${Y(v)}" stroke="#ffffff10"/><text x="${pad.l-5}" y="${Y(v)+4}" fill="#8a8770" font-size="12" text-anchor="end" font-family="JetBrains Mono">${v}</text>`;
+  for(let v=0;v<=yMax+0.001;v+=yStep)grid+=`<line x1="${pad.l}" y1="${Y(v)}" x2="${W-pad.r}" y2="${Y(v)}" stroke="#ffffff10"/><text x="${pad.l-5}" y="${Y(v)+4}" fill="#8a8770" font-size="12" text-anchor="end" font-family="JetBrains Mono">${Number(v.toFixed(ydec))}</text>`;
   for(let d=0;d<=maxD+0.001;d+=xStep)grid+=`<line x1="${X(d)}" y1="${pad.t}" x2="${X(d)}" y2="${pad.t+ih}" stroke="#ffffff08"/><text x="${X(d)}" y="${H-7}" fill="#8a8770" font-size="12" text-anchor="middle" font-family="JetBrains Mono">${d}</text>`;
-  const kill=(mode==="damage"&&Y(100)>pad.t)?`<line x1="${pad.l}" y1="${Y(100)}" x2="${W-pad.r}" y2="${Y(100)}" stroke="#8a8770" stroke-dasharray="5 4"/>`:'';
-  // TTK is a step function (whole hits), damage is continuous
+  const kill=(cfg.kill&&Y(100)>pad.t)?`<line x1="${pad.l}" y1="${Y(100)}" x2="${W-pad.r}" y2="${Y(100)}" stroke="#8a8770" stroke-dasharray="5 4"/>`:'';
   const lines=series.map(x=>{
     let p=[],prev=null;
     for(let d=0;d<=maxD;d+=maxD/220){const v=valAt(x.s,d);
-      if(mode==="ttk"&&prev!==null&&v!==prev)p.push(`${X(d).toFixed(1)},${Y(prev).toFixed(1)}`);
+      if(cfg.step&&prev!==null&&v!==prev)p.push(`${X(d).toFixed(1)},${Y(prev).toFixed(1)}`);
       p.push(`${X(d).toFixed(1)},${Y(v).toFixed(1)}`); prev=v;}
     return `<polyline points="${p.join(' ')}" fill="none" stroke="${x.color}" stroke-width="2"/>`;
   }).join("");
-  const uid=mode==="damage"?"d":"t";
+  const uid=mode;
   const dots=series.map((x,i)=>`<circle id="vc${uid}${i}" r="3.5" fill="${x.color}" style="opacity:0"/>`).join("");
   const svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet">${grid}${kill}${lines}<line id="vcl${uid}" y1="${pad.t}" y2="${pad.t+ih}" stroke="#f4efdc" stroke-width="1" opacity="0"/>${dots}</svg>`;
-
-  // rendered as a mini-chart panel so the Compare tab matches the Data Sheet's curves column
   const wrap=el("div","mini-chart");
-  wrap.appendChild(el("div","mini-title",opts.title||(mode==="damage"?"距离伤害":"击杀时间 (ms)")));
+  wrap.appendChild(el("div","mini-title",opts.title||(mode==="damage"?"伤害":"击杀时间 (ms)")));
   const plot=el("div","dmg-plot"); plot.innerHTML=svg+`<div class="dmg-tip" id="vsTip${uid}"></div>`; wrap.appendChild(plot);
-
   const svgEl=plot.querySelector("svg"), tip=plot.querySelector("#vsTip"+uid), cl=plot.querySelector("#vcl"+uid);
+  const fmtV=v=>(cfg.step?Math.round(v):(v<10?v.toFixed(1):Math.round(v)))+cfg.unit;
   const move=ev=>{
     const rect=svgEl.getBoundingClientRect();
     const px=(ev.touches?ev.touches[0].clientX:ev.clientX)-rect.left, svgX=px/rect.width*W;
@@ -1564,7 +2141,7 @@ function versusChart(series,opts={}){
     const vx=X(d); cl.setAttribute("x1",vx); cl.setAttribute("x2",vx); cl.setAttribute("opacity",".5");
     let rows="";
     series.forEach((x,i)=>{const v=valAt(x.s,d);const dot=plot.querySelector("#vc"+uid+i);dot.setAttribute("cx",vx);dot.setAttribute("cy",Y(v));dot.style.opacity=1;
-      rows+=`<div style="color:${x.color}">${mode==="damage"?v.toFixed(1):Math.round(v)+" ms"} — ${x.name}</div>`;});
+      rows+=`<div style="color:${x.color}">${fmtV(v)} — ${x.name}</div>`;});
     tip.style.opacity=1; tip.style.left=Math.min(rect.width-150,px+12)+"px";
     tip.innerHTML=`<b>${Math.round(d)} m</b>${rows}`;
   };
@@ -1595,48 +2172,75 @@ function applyMode(m){
   $("#search").placeholder = m==="veh" ? "搜索载具…" : "搜索武器…";
   $("#tabTable").textContent = m==="veh" ? "载具列表" : "武器列表";
   if(m==="veh" && !state.vAmmoId){ const ws=vehWeapons(curVehicle()); if(ws.length){state.vweap=0;state.vAmmoId=ws[0].w.defaultAmmo.id;} }
-  state.view="detail"; buildSidebar($("#search").value); syncTabs();
+  state.view="detail"; setHash(); buildVehicleChips(); buildSidebar($("#search").value); syncTabs();
 }
 
 function selectVehicle(id){
   state.vid=id; state.vweap=0; state.vModIds=[]; state.vmg="none"; state.vcrate="none"; state.vcrate2="none";
   const ws=vehWeapons(curVehicle()); state.vAmmoId = ws.length?ws[0].w.defaultAmmo.id:null;
-  state.view="detail"; syncTabs();
+  state.view="detail"; setHash(); syncTabs();
   document.querySelectorAll("#wpnList .wpn-item").forEach(it=>it.setAttribute("aria-current",it.dataset.vid==id));
 }
 
+// vehicle-mode sidebar filter chips (mirrors the infantry chips)
+const VEH_GAME_CATS=[
+  {id:"ground",label:"地面载具",cats:["地形载具","摩托车"],icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="28.3 190.4 459.5 299.4"><g transform="translate(0,1024) scale(0.1,-0.1)" fill="currentColor"><path d="M2528 8003 c-14 -16 -111 -215 -303 -620 l-63 -131 -54 -6 c-29 -3 -280 -9 -558 -14 -482 -9 -507 -10 -545 -30 -56 -29 -68 -54 -73 -153 l-4 -86 352 -2 c193 -1 359 -5 368 -8 67 -21 109 -81 287 -413 36 -69 73 -132 81 -140 12 -12 79 -16 397 -22 210 -4 402 -10 427 -14 l45 -8 -60 -7 c-33 -4 -232 -9 -442 -11 -372 -3 -383 -2 -402 17 -11 11 -81 130 -155 265 -75 135 -147 255 -161 268 -26 22 -28 22 -359 22 -258 0 -336 -3 -350 -13 -16 -12 -17 -25 -11 -134 l7 -120 67 34 c118 60 252 76 384 47 105 -24 181 -67 267 -154 87 -86 139 -176 165 -287 l18 -73 603 0 604 0 4 23 c3 12 10 46 16 76 27 137 146 284 305 376 61 36 192 59 295 52 141 -10 249 -57 349 -151 69 -66 108 -123 142 -210 l28 -71 75 0 c68 0 77 2 103 28 16 15 34 27 41 27 7 0 21 9 32 20 16 16 20 33 20 90 l0 69 -77 3 -78 3 -5 220 c-4 192 -7 225 -23 249 -37 56 -45 57 -552 54 -544 -3 -500 6 -551 -124 -61 -153 -78 -189 -98 -213 -42 -48 -66 -51 -358 -51 -307 0 -315 2 -372 73 -28 35 -31 47 -35 123 l-3 84 55 60 c41 45 53 66 50 83 -3 17 2 28 21 41 15 9 63 46 108 83 l82 66 51 -57 c51 -57 73 -67 95 -42 18 23 9 50 -45 126 -143 203 -181 240 -213 208 -19 -19 -14 -39 24 -100 19 -32 33 -62 30 -66 -3 -5 -48 -44 -100 -86 l-95 -77 -43 47 c-24 26 -42 53 -40 60 1 7 51 113 111 236 158 325 201 419 201 437 0 40 -54 55 -82 24z m-720 -910 c-3 -86 -18 -102 -30 -33 -11 57 -2 110 18 110 12 0 14 -14 12 -77z m82 2 c0 -60 -3 -75 -15 -75 -12 0 -15 15 -15 75 0 60 3 75 15 75 12 0 15 -15 15 -75z m83 23 c7 -56 1 -98 -14 -98 -5 0 -9 34 -9 75 0 86 14 100 23 23z m-903 -76 c0 -43 -6 -53 -26 -45 -9 3 -14 20 -14 44 0 32 3 39 20 39 17 0 20 -7 20 -38z"/><path d="M4314 7550 c-66 -21 -69 -31 -72 -249 l-3 -196 33 -15 c63 -29 72 -62 80 -280 3 -107 7 -196 7 -197 1 -2 32 -3 70 -3 65 0 71 2 95 31 14 17 26 39 26 49 0 9 3 32 6 49 5 24 3 31 -10 31 -20 0 -21 19 -1 26 19 8 19 31 0 68 -14 27 -14 31 0 38 22 13 19 55 -5 68 -11 6 -20 17 -20 25 0 8 9 15 20 15 16 0 20 7 20 35 0 22 -6 38 -15 41 -8 4 -15 15 -15 25 0 10 7 19 15 19 24 0 20 70 -4 77 -21 5 -18 27 6 51 18 18 16 51 -2 58 -8 4 -15 15 -15 25 0 10 7 19 15 19 10 0 15 10 15 30 0 20 -5 30 -15 30 -8 0 -15 7 -15 15 0 8 5 15 10 15 11 0 13 30 4 55 -4 8 -20 23 -36 31 -36 19 -152 27 -194 14z"/><path d="M3227 7389 c-25 -15 -41 -50 -107 -242 -33 -94 -68 -194 -78 -222 l-18 -50 -200 0 c-247 0 -254 -3 -254 -96 l0 -60 229 3 c206 3 231 5 249 21 18 16 102 210 102 235 0 4 13 29 29 54 24 37 40 50 79 64 l49 18 28 94 c33 117 36 159 10 178 -22 16 -92 18 -118 3z"/><path d="M3512 7188 c-7 -7 -12 -27 -12 -45 l0 -33 348 0 349 0 -5 33 c-2 17 -9 38 -14 45 -15 17 -648 18 -666 0z"/><path d="M757 6679 c-23 -17 -27 -28 -27 -70 l0 -49 -53 0 c-29 0 -58 -5 -65 -12 -16 -16 -16 -150 0 -166 7 -7 39 -12 75 -12 l63 0 21 43 c12 23 40 69 62 101 40 59 40 60 28 105 -19 73 -59 96 -104 60z"/><path d="M1223 6644 c-5 -13 -15 -15 -49 -10 -50 6 -94 -7 -94 -28 0 -15 -35 -32 -58 -27 -20 4 -74 -40 -68 -55 4 -9 -6 -20 -27 -30 -37 -18 -87 -92 -87 -129 0 -14 -8 -29 -19 -34 -22 -12 -37 -59 -23 -73 11 -11 4 -48 -9 -48 -5 0 -9 -25 -9 -55 0 -30 4 -55 10 -55 5 0 9 -19 8 -43 -2 -32 4 -51 20 -72 12 -15 22 -37 22 -49 0 -26 26 -66 44 -66 15 0 48 -33 45 -46 -6 -36 57 -89 102 -86 23 2 31 -3 39 -22 10 -26 82 -55 88 -36 5 15 35 12 58 -5 26 -20 100 -20 108 0 6 17 52 21 58 5 5 -17 80 9 85 30 6 21 37 35 53 25 13 -8 80 41 80 58 0 7 10 17 23 22 12 6 23 20 25 33 2 13 14 27 27 32 27 10 53 56 47 83 -2 10 4 24 14 32 13 9 18 25 17 54 -1 22 2 43 8 46 12 8 12 102 -1 110 -5 3 -10 28 -10 55 0 36 -5 54 -20 68 -12 11 -19 29 -18 42 2 16 -4 27 -19 35 -13 7 -20 15 -17 18 11 10 -24 55 -53 69 -16 8 -27 21 -25 30 3 20 -46 61 -65 54 -18 -7 -63 14 -63 29 0 21 -50 36 -99 29 -39 -5 -49 -3 -54 10 -9 22 -85 22 -94 0z m178 -279 c72 -50 103 -104 107 -185 5 -83 -8 -124 -54 -179 -51 -59 -99 -81 -179 -81 -76 0 -122 20 -171 72 -51 53 -68 95 -68 168 0 75 22 126 76 176 57 55 85 65 170 62 67 -3 82 -7 119 -33z"/><path d="M1190 6288 c-51 -35 -72 -69 -72 -120 -2 -91 65 -158 158 -158 46 0 59 5 89 31 42 38 65 78 65 115 0 42 -39 114 -74 135 -44 27 -123 26 -166 -3z"/><path d="M3586 6644 c-5 -13 -15 -15 -51 -11 -51 7 -95 -5 -95 -27 0 -19 -17 -29 -49 -28 -30 1 -71 -27 -75 -50 -3 -24 -26 -47 -41 -42 -15 6 -45 -32 -45 -57 0 -9 -7 -19 -15 -23 -8 -3 -15 -18 -15 -33 0 -17 -9 -36 -21 -46 -18 -16 -20 -25 -14 -68 6 -40 4 -50 -9 -55 -22 -9 -21 -81 1 -106 14 -16 15 -23 5 -38 -14 -23 -7 -47 24 -78 13 -13 20 -30 17 -41 -6 -25 14 -61 33 -61 19 0 53 -39 54 -61 0 -23 69 -82 87 -75 19 8 53 -11 53 -28 0 -23 53 -38 104 -31 37 6 47 4 52 -9 8 -22 87 -22 105 0 10 12 23 14 54 9 48 -7 95 8 95 29 0 19 28 35 50 29 24 -6 70 25 70 48 0 10 12 24 27 31 15 7 30 24 33 38 4 14 12 24 19 22 16 -3 52 59 45 80 -3 10 4 26 16 38 18 18 20 29 15 61 -4 25 -3 39 4 39 14 0 15 96 1 105 -5 3 -9 25 -8 49 2 30 -4 50 -19 69 -12 15 -19 36 -16 46 3 12 -2 23 -15 30 -11 6 -22 24 -25 40 -4 19 -16 34 -34 43 -15 7 -32 23 -38 34 -19 39 -37 54 -64 54 -28 1 -61 21 -61 37 0 20 -52 33 -101 27 -40 -5 -50 -4 -55 10 -9 23 -89 23 -98 0z m149 -263 c185 -84 191 -348 10 -436 -47 -23 -65 -27 -122 -23 -86 5 -149 44 -193 121 -72 126 -13 295 121 343 51 19 138 16 184 -5z"/><path d="M3600 6313 c-69 -14 -126 -98 -114 -172 13 -84 69 -131 156 -131 84 0 148 65 148 151 0 95 -94 170 -190 152z"/></g></svg>'},
+  {id:"apc",label:"装甲运兵车",cats:["装甲运兵车","侦察载具"],icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="503.7 150.3 511.7 337.2"><g transform="translate(0,1024) scale(0.1,-0.1)" fill="currentColor"><path d="M7271 8368 c-13 -7 -32 -24 -43 -38 -17 -23 -18 -55 -21 -465 l-2 -440 109 -3 109 -3 -7 36 c-3 19 -9 51 -12 70 l-7 35 59 -35 c87 -52 123 -60 274 -59 124 0 143 3 231 32 53 18 112 32 131 32 20 0 78 -13 130 -29 145 -45 261 -56 383 -37 55 8 133 27 174 41 97 33 138 32 257 -7 90 -29 111 -32 229 -32 119 -1 137 1 205 27 41 15 87 37 103 48 25 18 27 18 27 2 0 -10 -7 -39 -14 -65 -8 -25 -12 -49 -9 -52 4 -3 55 -6 115 -6 l109 0 -3 438 c-4 477 -4 476 -62 507 -39 21 -88 17 -201 -15 -60 -17 -115 -24 -221 -27 -132 -5 -148 -3 -266 26 -69 17 -140 31 -158 31 -18 0 -76 -12 -129 -27 -88 -25 -111 -28 -266 -28 -155 0 -181 3 -287 29 l-117 30 -108 -29 c-89 -23 -134 -29 -258 -32 -139 -4 -157 -2 -250 23 -123 33 -173 38 -204 22z m1642 -160 c11 -131 8 -544 -3 -573 -24 -62 -30 -8 -30 253 0 268 7 402 20 402 4 0 10 -37 13 -82z m-804 -308 c1 -251 -6 -323 -26 -275 -11 26 -9 501 2 590 l9 70 7 -60 c4 -33 7 -179 8 -325z m-636 85 c79 -132 175 -265 245 -337 25 -26 44 -50 41 -52 -2 -3 -22 3 -44 13 -94 42 -256 271 -325 459 -34 94 -39 136 -8 77 11 -22 52 -94 91 -160z m2149 103 c-77 -202 -194 -378 -306 -460 -68 -49 -70 -30 -4 45 35 39 82 97 104 127 38 52 161 255 199 330 26 50 30 20 7 -42z"/><path d="M6737 7930 c-59 -5 -132 -16 -162 -25 -94 -30 -121 -63 -240 -287 -59 -112 -110 -207 -114 -211 -5 -4 -68 -16 -143 -27 -174 -24 -325 -55 -392 -80 -64 -24 -132 -89 -146 -140 -5 -19 -10 -94 -10 -166 0 -128 -1 -131 -26 -155 -35 -33 -50 -64 -68 -143 -20 -86 -20 -86 8 -86 18 0 33 15 64 63 50 77 135 168 182 193 31 16 63 19 250 22 250 4 301 -3 379 -56 71 -48 157 -164 207 -280 l39 -90 80 -6 c44 -2 172 -4 285 -3 l205 2 0 695 c0 648 -1 698 -18 723 -32 50 -60 60 -170 63 -56 1 -151 -1 -210 -6z m179 -164 c17 -13 19 -28 19 -180 0 -145 -2 -167 -18 -183 -16 -16 -43 -18 -252 -21 -251 -3 -275 1 -275 43 0 24 130 284 159 319 26 31 50 35 202 35 110 1 150 -2 165 -13z m-1199 -650 c38 -33 37 -100 -2 -133 -34 -30 -60 -29 -90 2 -42 41 -31 125 18 145 34 14 44 12 74 -14z"/><path d="M8057 7483 c-4 -3 -7 -28 -7 -55 l0 -48 -425 0 -425 0 2 -292 3 -293 60 0 60 0 0 80 c1 325 6 498 15 489 6 -6 11 -123 12 -292 l3 -282 378 0 377 0 0 288 c0 158 4 293 9 301 11 17 24 -290 19 -462 l-3 -127 373 0 372 0 0 279 c0 279 5 355 21 329 5 -7 9 -147 9 -310 l0 -298 375 0 374 0 3 295 3 295 -362 0 -363 0 0 56 0 55 -42 -3 -43 -3 -3 -53 -3 -52 -352 2 -352 3 -3 53 -3 52 -38 0 c-21 0 -41 -3 -44 -7z m-32 -303 c-4 -6 -115 -10 -301 -10 -189 0 -294 4 -294 10 0 6 107 10 301 10 197 0 298 -3 294 -10z m785 0 c0 -6 -105 -10 -294 -10 -186 0 -297 4 -301 10 -4 7 97 10 294 10 194 0 301 -4 301 -10z m770 0 c0 -6 -105 -10 -295 -10 -190 0 -295 4 -295 10 0 6 105 10 295 10 190 0 295 -4 295 -10z m-1560 -189 c0 -9 -426 -19 -532 -13 -32 2 -58 8 -58 13 0 5 125 9 295 9 165 0 295 -4 295 -9z m790 -1 c0 -6 -107 -10 -300 -10 -193 0 -300 4 -300 10 0 6 107 10 300 10 193 0 300 -4 300 -10z m775 0 c-4 -6 -113 -10 -296 -10 -186 0 -289 4 -289 10 0 6 105 10 296 10 194 0 293 -3 289 -10z"/><path d="M9688 7084 l3 -297 37 7 c20 3 45 6 55 6 16 0 17 21 17 290 l0 290 -57 0 -58 0 3 -296z"/><path d="M5840 6821 c-124 -9 -192 -54 -279 -183 -45 -67 -58 -78 -97 -78 -68 0 -74 -9 -74 -115 l0 -94 45 -7 c70 -10 90 0 136 67 106 157 239 229 419 229 176 -1 332 -97 424 -263 l38 -67 346 2 347 3 0 40 0 40 -310 5 c-170 3 -311 7 -311 8 -1 1 -12 26 -24 55 -42 98 -119 215 -178 267 -89 80 -118 90 -268 94 -71 2 -167 1 -214 -3z"/><path d="M7202 6563 l3 -188 237 -3 236 -2 23 37 c44 72 82 113 145 154 223 145 516 88 665 -131 50 -73 71 -70 140 23 99 131 241 196 406 184 175 -12 280 -75 395 -240 13 -18 23 -22 50 -19 49 5 79 53 85 136 l6 65 55 3 c52 3 56 5 64 33 5 17 6 54 3 83 l-6 52 -1255 0 -1254 0 2 -187z"/><path d="M8088 6573 c-10 -2 -18 -9 -18 -14 0 -5 -23 -9 -50 -8 -42 2 -55 -2 -78 -24 -16 -15 -37 -27 -48 -27 -23 0 -74 -45 -74 -65 0 -8 -12 -20 -27 -27 -19 -9 -29 -22 -31 -41 -2 -15 -7 -27 -12 -27 -17 0 -34 -44 -37 -95 -2 -27 -7 -51 -13 -53 -12 -4 -13 -89 -1 -96 5 -3 11 -31 13 -62 4 -42 10 -61 26 -73 11 -9 22 -27 24 -41 2 -15 13 -30 31 -38 15 -7 27 -21 27 -32 0 -24 55 -70 85 -70 12 0 29 -10 38 -22 12 -19 23 -23 63 -21 27 1 51 -3 55 -8 9 -15 89 -15 98 -1 4 7 26 11 55 10 39 -2 52 2 66 20 10 12 29 22 42 22 28 0 78 44 78 68 0 10 12 22 30 29 23 9 30 18 30 37 0 14 4 26 10 26 13 0 40 54 40 82 0 13 8 44 17 71 14 39 15 53 5 81 -7 18 -14 52 -16 74 -2 23 -12 54 -22 69 -11 15 -21 39 -24 53 -3 13 -16 30 -30 37 -14 7 -24 17 -23 22 4 14 -67 70 -97 78 -13 3 -32 15 -40 26 -12 15 -28 19 -64 19 -30 -1 -54 4 -63 13 -14 15 -32 17 -65 8z m118 -245 c122 -57 147 -234 47 -330 -154 -146 -390 6 -333 213 11 40 77 114 113 129 42 17 125 11 173 -12z"/><path d="M8055 6261 c-46 -28 -66 -56 -72 -99 -19 -145 190 -199 251 -64 49 109 -78 226 -179 163z"/><path d="M5935 6560 c-3 -5 -27 -8 -54 -7 -42 2 -51 -2 -80 -31 -18 -17 -37 -30 -42 -26 -14 9 -69 -35 -69 -56 0 -11 -12 -25 -27 -32 -15 -7 -29 -21 -31 -31 -2 -11 -15 -35 -28 -54 -13 -20 -24 -49 -24 -65 0 -16 -6 -43 -13 -61 -13 -31 -13 -76 0 -107 4 -8 7 -34 7 -57 1 -26 9 -50 21 -63 11 -12 24 -36 30 -53 7 -21 18 -33 35 -37 14 -3 26 -14 28 -25 6 -29 52 -75 76 -75 11 0 30 -10 44 -22 19 -18 34 -23 73 -21 27 1 49 -2 49 -7 0 -6 23 -10 50 -10 28 0 50 4 50 10 0 5 23 8 51 7 44 -2 54 1 66 21 9 12 26 22 38 22 30 0 73 35 77 63 2 14 11 23 25 25 26 4 53 37 53 64 0 10 5 18 11 18 13 0 42 68 35 86 -3 7 2 34 11 59 14 42 14 51 -1 104 -9 31 -16 67 -16 79 0 12 -10 32 -21 43 -12 12 -23 31 -24 43 -1 12 -3 24 -4 28 0 3 -14 11 -30 16 -19 7 -31 19 -33 33 -3 25 -42 57 -76 64 -13 2 -31 14 -41 26 -15 18 -28 22 -70 21 -28 0 -51 3 -51 9 0 12 -87 12 -95 -1z m128 -223 c69 -29 127 -122 127 -202 -1 -66 -69 -160 -133 -184 -66 -25 -164 -6 -216 42 -81 74 -80 228 1 304 53 50 153 68 221 40z"/><path d="M5918 6260 c-77 -41 -86 -156 -17 -214 34 -29 106 -35 147 -12 87 48 79 193 -13 232 -45 19 -72 17 -117 -6z"/><path d="M8974 6559 c-4 -7 -21 -9 -41 -6 -38 7 -83 -9 -83 -28 0 -7 -15 -16 -32 -19 -38 -8 -88 -48 -88 -71 0 -8 -11 -20 -25 -25 -14 -5 -26 -15 -27 -22 0 -7 -2 -19 -2 -26 -1 -7 -6 -16 -12 -20 -20 -13 -37 -56 -41 -101 -2 -24 -8 -50 -14 -58 -6 -7 -9 -27 -6 -45 17 -97 37 -171 51 -187 9 -10 16 -24 16 -33 0 -17 31 -48 49 -48 7 0 17 -13 22 -30 12 -32 72 -76 89 -65 6 4 22 -5 36 -20 21 -23 30 -26 63 -20 24 4 42 2 46 -4 8 -14 92 -14 101 0 4 7 21 9 41 6 39 -7 83 9 83 30 0 7 11 13 26 13 34 0 84 36 84 61 0 11 10 23 23 28 31 12 51 37 43 56 -3 9 0 15 10 15 20 0 44 59 44 109 0 22 5 43 10 46 6 3 10 28 10 56 0 27 -4 49 -10 49 -5 0 -10 18 -10 41 0 41 -12 72 -37 97 -7 7 -13 22 -13 33 0 13 -10 24 -30 30 -19 7 -30 18 -30 29 0 22 -70 82 -87 76 -7 -3 -17 3 -23 13 -12 24 -57 39 -96 34 -18 -3 -35 0 -38 6 -9 14 -93 14 -102 0z m165 -238 c55 -39 91 -106 91 -168 0 -193 -221 -285 -352 -146 -76 79 -76 191 0 275 50 55 83 69 162 65 50 -2 73 -8 99 -26z"/><path d="M8983 6269 c-49 -15 -83 -62 -83 -116 0 -87 58 -140 143 -131 57 7 75 20 99 75 46 104 -49 206 -159 172z"/></g></svg>'},
+  {id:"tanks",label:"坦克",cats:["轻型坦克","中型坦克","重型坦克","坦克歼击车","重型坦克歼击车"],icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="1010.2 182.1 506.7 310.0"><g transform="translate(0,1024) scale(0.1,-0.1)" fill="currentColor"><path d="M12282 8057 c-6 -7 -13 -37 -15 -67 l-4 -55 -154 -5 c-102 -3 -162 -10 -177 -18 -24 -14 -78 -119 -67 -131 8 -7 485 -8 688 -1 l149 5 -22 28 c-21 26 -24 27 -130 27 l-108 0 -21 40 c-12 22 -21 46 -21 54 0 8 30 16 93 25 90 11 322 30 383 31 35 0 52 24 33 46 -8 10 -66 13 -257 13 -153 0 -249 4 -256 11 -14 14 -102 12 -114 -3z"/><path d="M11770 7727 c-14 -7 -34 -27 -45 -44 -19 -29 -23 -31 -97 -34 -61 -3 -82 -8 -97 -24 -19 -19 -71 -178 -71 -217 0 -32 41 -63 102 -77 32 -7 60 -16 63 -21 3 -5 2 -34 -3 -64 l-9 -56 733 0 733 0 -18 43 c-107 248 -202 435 -235 466 -13 13 -41 27 -63 32 -63 14 -963 11 -993 -4z m454 -159 l17 -58 42 -1 c23 0 50 -4 60 -8 17 -6 14 -12 -23 -45 l-43 -38 17 -59 c9 -32 16 -61 16 -65 0 -6 -40 16 -91 49 -24 16 -27 15 -77 -18 -28 -19 -53 -35 -56 -35 -3 0 3 29 13 65 l18 66 -48 37 c-26 20 -48 40 -49 44 0 4 30 8 67 10 l67 3 20 63 c11 34 23 59 26 55 3 -5 14 -34 24 -65z"/><path d="M14600 7680 c-128 -8 -189 -21 -205 -44 -9 -12 -55 -17 -221 -25 -222 -11 -573 -26 -841 -37 l-162 -6 -23 36 c-33 50 -52 57 -151 54 l-87 -3 80 -164 c43 -90 81 -166 84 -168 5 -5 81 20 124 40 13 6 22 19 22 33 0 31 -65 25 874 80 201 12 284 14 297 6 41 -26 141 -42 257 -42 106 0 122 2 146 21 24 19 26 26 26 99 0 126 -13 133 -220 120z m104 -76 c3 -9 6 -33 6 -55 l0 -39 -45 0 -45 0 0 55 0 55 39 0 c26 0 41 -5 45 -16z m-152 -34 c2 -22 0 -40 -4 -40 -5 0 -8 18 -8 40 0 22 2 40 4 40 2 0 6 -18 8 -40z"/><path d="M11534 7142 c-110 -3 -103 2 -206 -172 l-74 -125 -239 -3 c-193 -2 -241 0 -254 12 -31 27 -59 28 -107 4 -40 -19 -58 -40 -119 -133 -92 -142 -87 -132 -80 -155 10 -31 44 -24 116 20 35 23 96 56 134 75 68 33 75 35 250 46 265 16 2376 24 2585 9 91 -6 243 -15 338 -20 200 -11 223 -18 331 -104 64 -51 74 -56 120 -56 29 0 51 5 51 11 0 12 -166 172 -216 208 -35 25 -41 25 -249 31 -174 5 -217 9 -238 23 -14 9 -90 79 -169 155 -78 76 -154 145 -168 153 -21 12 -171 15 -870 19 -465 3 -886 4 -936 2z"/><path d="M10907 7073 l-15 -38 54 -9 c30 -4 120 -5 200 -1 l145 7 -3 37 -3 36 -181 3 -182 2 -15 -37z"/><path d="M10977 6993 l-98 -4 -19 -42 c-37 -80 -44 -77 170 -77 l190 0 30 60 30 60 -28 0 c-16 0 -62 2 -103 4 -41 1 -118 1 -172 -1z"/><path d="M12057 6669 c-15 -9 -332 -14 -592 -9 -22 0 -125 -4 -230 -9 -104 -6 -246 -12 -315 -14 -124 -5 -160 -11 -160 -28 0 -5 -8 -9 -19 -9 -62 0 -181 -128 -181 -195 0 -43 -9 -65 -26 -65 -10 0 -14 -13 -14 -41 0 -31 4 -42 18 -46 20 -5 49 -93 38 -112 -4 -5 1 -26 11 -46 13 -28 22 -35 38 -31 19 5 87 -44 84 -61 -4 -22 4 -34 30 -48 17 -8 37 -12 45 -9 21 8 97 -36 94 -55 -4 -20 51 -48 62 -31 10 16 70 -14 70 -35 0 -22 41 -47 57 -33 19 16 73 -9 73 -34 0 -25 65 -54 85 -38 20 16 92 -7 98 -31 7 -24 77 -28 77 -4 0 11 11 15 40 15 27 0 43 -5 46 -15 4 -9 19 -15 40 -15 22 0 37 6 40 15 4 10 20 15 44 15 24 0 40 -5 44 -15 3 -9 18 -15 36 -15 18 0 33 6 36 15 4 9 19 15 40 15 24 0 34 -5 34 -15 0 -10 10 -15 29 -15 16 0 31 6 35 15 3 10 19 15 45 15 25 0 41 -5 45 -15 3 -9 18 -15 36 -15 18 0 33 6 36 15 4 10 20 15 45 15 26 0 42 -5 45 -15 4 -9 19 -15 35 -15 17 0 32 6 35 15 4 10 20 15 49 15 29 0 45 -5 49 -15 3 -9 19 -15 41 -15 24 0 35 4 35 15 0 11 11 15 39 15 25 0 41 -5 45 -15 3 -9 18 -15 36 -15 18 0 33 6 36 15 4 10 20 15 44 15 24 0 40 -5 44 -15 3 -9 18 -15 36 -15 18 0 33 6 36 15 4 9 19 15 40 15 22 0 37 -6 40 -15 4 -9 19 -15 35 -15 17 0 32 6 35 15 4 10 20 15 45 15 26 0 42 -5 45 -15 4 -9 19 -15 35 -15 19 0 29 5 29 15 0 11 11 15 40 15 29 0 40 -4 40 -15 0 -10 11 -15 35 -15 24 0 35 5 35 15 0 11 12 15 45 15 31 0 47 -5 51 -15 4 -9 19 -15 39 -15 20 0 35 6 39 15 3 10 19 15 45 15 25 0 41 -5 45 -15 8 -22 63 -19 75 4 6 10 29 26 51 35 49 20 50 20 50 1 0 -19 4 -19 45 1 19 9 32 21 29 28 -8 21 20 36 62 33 29 -1 39 2 39 13 1 31 17 42 53 37 42 -7 72 7 72 34 0 23 39 42 57 27 17 -14 46 -1 39 17 -8 22 32 46 54 33 22 -14 72 14 64 35 -7 19 22 41 54 42 20 0 28 6 30 21 2 16 8 20 22 17 20 -5 56 39 46 55 -3 6 3 12 13 15 16 4 19 13 18 52 -2 39 2 50 21 62 28 19 31 77 5 92 -12 6 -18 23 -19 53 -1 47 -12 81 -24 73 -8 -5 -34 29 -60 80 -10 19 -24 31 -40 33 -31 3 -72 23 -82 38 -10 16 -133 38 -155 29 -10 -4 -31 -7 -48 -6 -84 6 -507 23 -550 23 -27 -1 -167 -1 -310 -1 -143 0 -278 0 -300 0 -459 -7 -542 -7 -579 6 -46 15 -46 15 -69 2z m251 -109 c-4 -19 -48 -26 -59 -9 -12 20 -1 28 32 26 20 -1 29 -7 27 -17z m620 3 c-4 -20 -45 -30 -60 -15 -16 16 1 32 33 32 24 0 30 -4 27 -17z m262 -4 c0 -17 -5 -20 -37 -17 -50 4 -55 26 -6 31 21 2 39 4 41 5 1 1 2 -7 2 -19z m-1860 -3 c0 -16 -53 -31 -70 -21 -5 3 -10 13 -10 21 0 10 12 14 40 14 28 0 40 -4 40 -14z m365 -2 c-23 -17 -56 -15 -63 4 -2 8 9 12 40 12 40 -1 42 -2 23 -16z m255 1 c0 -11 -11 -15 -40 -15 -29 0 -40 4 -40 15 0 11 11 15 40 15 29 0 40 -4 40 -15z m620 -1 c0 -11 -8 -14 -32 -12 -46 4 -49 28 -4 28 26 0 36 -4 36 -16z m460 -4 c0 -15 -7 -20 -24 -20 -29 0 -44 19 -25 31 25 16 49 10 49 -11z m530 4 c0 -11 -8 -14 -32 -12 -46 4 -49 28 -4 28 26 0 36 -4 36 -16z m-2044 -8 c3 -8 0 -24 -6 -36 -9 -16 -19 -20 -43 -18 -28 3 -32 7 -35 36 -3 31 -2 32 38 32 26 0 43 -5 46 -14z m279 -1 c0 -5 -10 -11 -22 -13 -16 -2 -23 2 -23 13 0 11 7 15 23 13 12 -2 22 -7 22 -13z m335 -8 c0 -29 -18 -47 -45 -47 -27 0 -45 18 -45 47 0 21 5 23 45 23 40 0 45 -2 45 -23z m290 7 c0 -11 -8 -14 -27 -12 -39 4 -42 28 -4 28 21 0 31 -5 31 -16z m328 -16 c-3 -29 -7 -33 -35 -36 -24 -2 -34 2 -43 18 -18 34 -5 50 40 50 40 0 41 -1 38 -32z m632 9 c0 -29 -18 -47 -45 -47 -27 0 -45 18 -45 47 0 21 5 23 45 23 40 0 45 -2 45 -23z m-2263 7 c-3 -3 -12 -4 -19 -1 -8 3 -5 6 6 6 11 1 17 -2 13 -5z m2967 -41 c120 -84 139 -258 38 -356 -155 -151 -414 -28 -389 185 16 133 114 213 251 204 45 -3 69 -11 100 -33z m-3092 -8 c86 -61 128 -178 98 -270 -16 -47 -72 -111 -121 -136 -53 -27 -151 -26 -204 2 -138 71 -169 260 -63 376 42 45 97 64 175 61 61 -3 78 -8 115 -33z m566 -204 c141 -72 195 -227 128 -365 -76 -156 -294 -196 -419 -78 -121 114 -104 328 33 418 88 58 176 67 258 25z m633 -2 c96 -48 152 -144 151 -255 -2 -187 -212 -316 -378 -231 -102 52 -161 156 -151 267 10 111 76 194 187 234 56 20 135 14 191 -15z m630 0 c97 -49 152 -136 151 -242 0 -192 -195 -324 -367 -248 -247 109 -207 451 60 514 34 9 118 -4 156 -24z m579 20 c67 -15 147 -80 176 -143 46 -100 26 -226 -49 -304 -38 -40 -107 -77 -160 -85 -50 -8 -140 17 -187 51 -131 93 -145 300 -28 408 53 49 67 57 116 70 58 16 76 16 132 3z m456 -291 c35 -6 64 -14 64 -18 0 -3 -12 -11 -27 -17 -16 -6 -39 -18 -53 -26 -50 -29 -201 -99 -205 -96 -2 3 16 37 41 77 24 40 44 77 44 82 0 13 59 13 136 -2z m-2768 -35 c24 -35 65 -114 60 -118 -5 -6 -248 119 -248 127 0 4 26 9 58 11 31 2 69 4 84 5 19 1 32 -6 46 -25z"/><path d="M13895 6471 c-114 -52 -144 -184 -63 -277 41 -46 91 -67 150 -61 60 5 90 26 125 84 57 98 27 203 -71 249 -61 29 -88 29 -141 5z"/><path d="M10795 6466 c-133 -59 -142 -256 -16 -323 88 -46 192 -18 239 65 24 43 29 112 11 159 -33 87 -150 136 -234 99z"/><path d="M11351 6237 c-61 -31 -98 -81 -112 -148 -27 -137 71 -259 210 -259 129 0 233 117 216 243 -9 61 -58 135 -110 164 -55 31 -143 31 -204 0z m144 -142 c14 -13 25 -33 25 -45 0 -26 -43 -70 -68 -70 -30 0 -72 38 -72 66 0 30 41 74 70 74 11 0 32 -11 45 -25z"/><path d="M12065 6265 c-5 -2 -27 -6 -48 -10 -47 -8 -108 -61 -136 -119 -39 -80 -21 -176 45 -243 89 -88 222 -85 311 9 40 42 54 80 54 144 0 114 -72 200 -181 217 -19 3 -39 4 -45 2z m44 -160 c55 -28 45 -106 -15 -121 -29 -7 -77 22 -82 50 -6 31 7 62 30 74 31 14 35 14 67 -3z"/><path d="M12621 6249 c-78 -31 -131 -112 -131 -201 1 -124 94 -218 215 -218 57 0 100 18 149 60 51 45 68 83 69 151 0 79 -33 143 -97 187 -43 28 -56 32 -115 31 -36 0 -77 -5 -90 -10z m127 -146 c35 -30 38 -68 8 -97 -46 -47 -116 -21 -116 44 0 59 64 90 108 53z"/><path d="M13245 6246 c-71 -32 -125 -120 -125 -203 1 -197 241 -285 379 -140 92 97 61 274 -59 335 -51 26 -146 30 -195 8z m144 -151 c23 -22 18 -75 -8 -97 -69 -55 -153 40 -90 103 23 23 72 21 98 -6z"/></g></svg>'},
+  {id:"planes",label:"飞机",cats:["侦察机","战斗机","重型战斗机","运输机"],icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="231.0 534.7 511.2 420.5"><g transform="translate(0,1024) scale(0.1,-0.1)" fill="currentColor"><path d="M4827 4522 c-22 -24 -67 -123 -67 -147 0 -35 -14 -47 -41 -37 -13 5 -71 18 -129 28 -195 34 -479 18 -546 -30 -44 -33 45 -71 204 -88 172 -18 463 22 497 69 12 16 28 18 124 18 61 0 111 3 111 6 0 4 -9 36 -20 72 -34 108 -91 156 -133 109z"/><path d="M5195 4374 c-248 -33 -271 -66 -74 -106 186 -38 424 -28 552 24 69 28 -12 70 -170 88 -112 13 -183 11 -308 -6z"/><path d="M4754 4281 c-57 -35 -131 -209 -164 -386 -21 -114 -23 -324 -6 -610 26 -437 67 -888 96 -1055 6 -30 24 -145 40 -255 17 -110 32 -207 35 -215 6 -19 52 -377 70 -540 14 -129 27 -180 44 -180 20 0 43 133 61 359 6 74 13 137 15 141 2 3 18 101 35 216 17 115 37 245 45 289 21 114 72 526 85 685 67 852 66 1113 -6 1330 -33 98 -97 206 -134 225 -44 23 -176 20 -216 -4z m187 -452 c83 -58 124 -305 108 -637 -11 -213 -26 -314 -53 -355 -27 -40 -84 -60 -149 -54 -134 12 -162 107 -162 552 0 245 1 264 24 335 39 127 69 169 126 182 31 7 77 -3 106 -23z m-57 -2101 c1 -256 -2 -360 -10 -368 -9 -9 -14 4 -20 52 -9 76 -8 578 2 663 6 53 8 57 16 35 6 -14 11 -177 12 -382z"/><path d="M4796 3780 c-14 -17 -32 -54 -41 -82 -20 -68 -19 -82 3 -73 65 27 192 30 207 4 8 -13 25 -11 25 2 0 32 -35 123 -57 149 -20 25 -32 30 -68 30 -36 0 -48 -5 -69 -30z"/><path d="M4760 3581 c-43 -20 -47 -37 -49 -200 l-1 -124 42 7 c23 4 44 8 45 10 2 2 2 75 1 164 l-3 160 -35 -17z"/><path d="M4838 3594 c-10 -9 -11 -249 -2 -293 6 -29 9 -31 53 -31 25 -1 65 -5 89 -9 l42 -8 -2 156 -3 156 -29 13 c-33 16 -138 28 -148 16z"/><path d="M4805 3230 c-86 -12 -95 -18 -95 -53 1 -51 28 -247 40 -283 17 -50 53 -74 112 -74 60 0 102 20 116 57 18 45 34 156 35 250 l2 88 -55 12 c-63 13 -86 13 -155 3z"/><path d="M4504 3570 c-57 -37 -125 -43 -824 -80 -584 -31 -843 -49 -881 -61 -19 -7 -51 -28 -72 -48 -124 -118 -59 -377 120 -473 60 -33 547 -154 1403 -348 189 -44 346 -77 349 -75 2 3 -3 96 -12 207 -16 193 -30 426 -45 750 l-7 147 -31 -19z m-918 -235 c56 -16 101 -57 134 -122 l22 -43 89 0 89 0 0 -59 c0 -58 -1 -59 -31 -65 -17 -3 -60 -6 -94 -6 -59 0 -63 -2 -69 -26 -9 -36 -86 -109 -131 -124 -23 -8 -63 -10 -102 -7 -81 6 -133 39 -171 107 l-27 50 -61 0 c-34 0 -76 3 -93 6 -30 6 -31 8 -31 64 l0 57 93 7 c50 3 94 11 95 16 11 32 72 107 100 124 64 36 117 42 188 21z"/><path d="M3496 3255 c-23 -73 -37 -85 -99 -85 l-52 0 47 -40 47 -40 -18 -65 c-10 -36 -15 -65 -12 -65 3 0 29 15 57 34 l50 34 54 -33 c30 -19 56 -33 57 -32 1 2 -5 31 -14 66 l-16 64 26 19 c14 10 36 27 49 38 l23 19 -55 1 c-30 0 -60 4 -66 8 -6 4 -22 35 -34 70 -12 34 -24 62 -25 62 -1 0 -9 -25 -19 -55z"/><path d="M5200 3569 c0 -39 -34 -564 -51 -797 -12 -156 -19 -285 -16 -288 2 -3 83 13 178 35 96 22 233 53 304 70 594 134 1162 273 1241 302 70 27 146 96 180 166 38 77 45 199 16 266 -24 53 -59 87 -110 105 -39 14 -293 32 -817 57 -675 33 -880 52 -901 86 -7 12 -24 11 -24 -2z m1149 -257 c32 -19 53 -44 75 -84 l31 -58 88 0 87 0 0 -59 c0 -58 -1 -59 -31 -65 -17 -3 -58 -6 -90 -6 -58 0 -59 -1 -78 -37 -55 -107 -187 -154 -296 -104 -43 19 -100 78 -115 117 -9 22 -15 24 -82 24 -115 0 -118 2 -118 70 l0 57 93 7 c50 3 94 11 95 16 11 31 73 108 101 124 74 43 168 42 240 -2z"/><path d="M6202 3240 c-26 -67 -43 -77 -115 -66 l-42 6 25 -22 c14 -13 38 -33 53 -45 l28 -22 -16 -61 c-9 -34 -15 -64 -13 -66 2 -1 25 10 51 27 26 16 51 29 57 29 5 0 32 -13 60 -30 27 -16 50 -26 50 -22 0 4 -7 32 -15 62 l-15 55 47 42 48 43 -48 0 c-65 0 -81 11 -102 67 -10 26 -20 51 -24 55 -3 4 -17 -20 -29 -52z"/><path d="M4440 1731 c-325 -137 -349 -150 -386 -202 -24 -35 -29 -52 -29 -100 0 -66 20 -101 76 -134 32 -19 56 -20 357 -24 l323 -3 -7 78 c-4 44 -8 81 -11 83 -2 3 -93 8 -203 11 -110 4 -202 9 -205 12 -3 3 87 9 200 13 159 6 205 10 205 20 0 8 -9 76 -20 152 -10 76 -21 151 -22 167 -2 16 -7 31 -13 32 -5 1 -125 -46 -265 -105z"/><path d="M5002 1678 c-12 -90 -22 -173 -22 -184 0 -21 5 -22 208 -30 217 -8 224 -22 11 -23 -58 -1 -133 -4 -166 -7 l-61 -7 -6 -50 c-4 -27 -10 -63 -13 -79 l-6 -30 329 4 c308 3 331 4 363 23 51 30 73 78 69 150 -6 106 -31 126 -303 240 -119 51 -376 155 -380 155 -1 0 -11 -73 -23 -162z"/></g></svg>'},
+  {id:"misc",label:"杂项",cats:["民用","防空"],icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="875.3 701.0 364.9 139.1"><g transform="translate(0,1024) scale(0.1,-0.1)" fill="currentColor"><path d="M9330 2964 c-103 -28 -196 -96 -255 -189 -159 -247 -37 -578 246 -666 250 -78 525 98 569 364 19 120 -35 279 -128 375 -106 109 -282 156 -432 116z"/><path d="M10480 2970 c-348 -83 -467 -516 -208 -756 121 -111 261 -148 413 -109 84 22 147 60 211 126 175 185 163 461 -28 636 -25 23 -64 51 -87 62 -84 43 -216 61 -301 41z"/><path d="M11605 2966 c-130 -31 -233 -114 -292 -234 -38 -75 -38 -77 -38 -197 0 -120 0 -122 38 -197 40 -82 116 -162 188 -199 172 -87 380 -54 518 83 65 65 95 115 115 193 63 239 -66 472 -303 545 -71 22 -151 24 -226 6z"/></g></svg>'},
+];
+function vehGameCatOf(v){ const e=VEH_GAME_CATS.find(g=>g.cats.includes(v.category)); return e?e.id:"other"; }
+const VEH_FAC_CHIPS=[1,2,3,0];
+function vfacLabel(id){ return id===0?"通用":({1:"美",2:"德",3:"苏"}[id]||id); }
+function buildVehicleChips(){
+  const fh=$("#vFacChips");
+  if(fh){ fh.innerHTML="";
+    VEH_FAC_CHIPS.forEach(id=>{
+      const b=el("button","facchip"+(state.vFacFilter.includes(id)?" on":""));
+      b.innerHTML=`<span class="fdot" style="background:${(FACTIONS[id]||{color:"#888"}).color}"></span>${vfacLabel(id)}`;
+      b.title=(FACTIONS[id]||{}).name||vfacLabel(id);
+      b.onclick=()=>{const i=state.vFacFilter.indexOf(id);if(i>=0)state.vFacFilter.splice(i,1);else state.vFacFilter.push(id);buildVehicleChips();buildVehicleSidebar($("#search").value);};
+      fh.appendChild(b);
+    });
+  }
+  const ch=$("#vCatChips");
+  if(ch){ ch.innerHTML="";
+    VEH_GAME_CATS.forEach(g=>{
+      const b=el("button","catchip"+(state.vCatFilter.includes(g.id)?" on":""));
+      b.innerHTML=g.icon; b.title=g.label; b.setAttribute("aria-label",g.label);
+      b.onclick=()=>{const i=state.vCatFilter.indexOf(g.id);if(i>=0)state.vCatFilter.splice(i,1);else state.vCatFilter.push(g.id);buildVehicleChips();buildVehicleSidebar($("#search").value);};
+      ch.appendChild(b);
+    });
+  }
+}
 function buildVehicleSidebar(filter=""){
   const host=$("#wpnList"); host.innerHTML="";
-  const f=filter.trim().toLowerCase(), searching=!!f;
-  const vsbf=state.vsbFilter||{fac:"",cat:""};
-  let shown=VEHICLES.filter(v=>!f||v.name.toLowerCase().includes(f))
-    .filter(v=>!vsbf.fac||String(v.factiontemplateid)===vsbf.fac)
-    .filter(v=>!vsbf.cat||v.category===vsbf.cat);
+  const f=filter.trim().toLowerCase(), searching=!!f, catA=state.vCatFilter.length>0, facA=state.vFacFilter.length>0, forceOpen=searching||catA||facA;
+  let shown=VEHICLES.filter(v=>(!f||v.name.toLowerCase().includes(f))
+    && (!catA||state.vCatFilter.includes(vehGameCatOf(v)))
+    && (!facA||state.vFacFilter.includes(v.factiontemplateid)));
   const FAC_ORDER=[1,2,3,0];
   FAC_ORDER.forEach(fid=>{
     const facVs=shown.filter(v=>v.factiontemplateid===fid);
     if(!facVs.length) return;
     const fac=FACTIONS[fid]||{name:"?",color:"#888"};
-    const fkey="f"+fid, fOpen=searching || !!state.vopen[fkey];
+    const fkey="f"+fid, fOpen=forceOpen || state.vopen[fkey]!==false;
     const fh=el("div","faction-head"+(fOpen?"":" closed"),
       `<span class="tw">▾</span><span class="chip" style="background:${fac.color}"></span>${fac.name}`);
-    fh.onclick=()=>{state.vopen[fkey]=!state.vopen[fkey];buildVehicleSidebar($("#search").value);};
+    fh.onclick=()=>{state.vopen[fkey]=state.vopen[fkey]===false?true:false;buildVehicleSidebar($("#search").value);};
     host.appendChild(fh);
     if(!fOpen) return;
     VEHICLE_CATEGORY_ORDER.forEach(cat=>{
       const items=facVs.filter(v=>v.category===cat);
       if(!items.length) return;
-      const ckey=fkey+":"+cat, cOpen=searching || !!state.vopen[ckey];
-      const ch=el("div","cat-head"+(cOpen?"":" closed"),`<span class="tw">▾</span>${cat} <span class="cnt">${items.length}</span>`);
-      ch.onclick=()=>{
-        if(state.vopen[ckey]){ state.vopen[ckey]=false; }
-        else{ Object.keys(state.vopen).forEach(k=>{ if(k.startsWith(fkey+":")) state.vopen[k]=false; }); state.vopen[ckey]=true; }
-        buildVehicleSidebar($("#search").value);
-      };
+      const ckey=fkey+":"+cat, cOpen=forceOpen || !!state.vopen[ckey] || items.some(v=>v.id===state.vid);
+      const ch=el("div","cat-head"+(cOpen?"":" closed"),`<span class="tw">▾</span>${cat}<span class="cnt">${items.length}</span>`);
+      ch.onclick=()=>{state.vopen[ckey]=!state.vopen[ckey];buildVehicleSidebar($("#search").value);};
       host.appendChild(ch);
       if(!cOpen) return;
       items.sort((a,b)=>a.name.localeCompare(b.name)).forEach(v=>{
-        const it=el("div","wpn-item",`<span>${v.name}</span>`);
+        const it=el("div","wpn-item fac-"+v.factiontemplateid,`<span>${v.name}</span>`);
         it.dataset.vid=v.id; it.setAttribute("aria-current",v.id===state.vid);
         it.onclick=()=>selectVehicle(v.id); host.appendChild(it);
       });
@@ -1699,7 +2303,7 @@ function renderVehicleDetail(){
   const mgAdd=mountable?MG_ADD[state.vmg]:0;
   const hasSpawn=baseSpawn!=null;
   const spawnVal=hasSpawn?baseSpawn+mgAdd+crateAdd:null;
-  const extras=[]; if(mgAdd) extras.push("+"+(state.vmg==="t1"?"T1 LMG":"T2 LMG")); if(crateAdd) extras.push("+"+fmt(crateAdd)+" crates");
+  const extras=[]; if(mgAdd) extras.push("+"+(state.vmg==="t1"?"T1 轻机枪":"T2 轻机枪")); if(crateAdd) extras.push("+"+fmt(crateAdd)+" 个补给箱");
   const spawnLabel="部署成本"+(extras.length?" · "+extras.join(" "):"");
   const mobilityCells=[
     v.speed?cell("最高速度",fmt(v.speed),"km/h",{w:"n"}):null,
@@ -1817,7 +2421,8 @@ function renderVehicleDetail(){
   const shellCost=freeFire?"free":((typeof AMMO_COST!=="undefined")?AMMO_COST[v.id+":"+a.id]:null);
 
   // --- anti-armor (shown first) ---
-  R.appendChild(group("反装甲",[
+  const aflow=el("div","stat-flow");
+  aflow.appendChild(group("反装甲",[
     cell("对装甲伤害",fmt(s.armorMin)+"–"+fmt(s.armorMax),"hp",{hot:true,w:"w"}),
     cell("对装甲DPS",fmt(s.armorDPS,0),"hp/s",{hot:true,w:"n"}),
     cell("装甲穿透(近)",fmt(s.penMin,0)+"–"+fmt(s.penMax,0),"mm",{hot:true,w:"w"}),
@@ -1826,8 +2431,8 @@ function renderVehicleDetail(){
     (a.armorPenetrationAngle!=null)?cell("穿透角度",fmt(a.armorPenetrationAngle,0),"°",{w:"n"}):null,
     (a.ricochetAngle!=null)?cell("跳弹角度",fmt(a.ricochetAngle,0),"°",{w:"n"}):null,
   ].filter(Boolean)));
-  // --- anti-infantry ---
-  R.appendChild(group("反步兵",[
+  // --- 反步兵 ---
+  aflow.appendChild(group("反步兵",[
     cell("射速",fmt(s.rpm),"rpm",{hot:true,w:"n"}),
     cell("换弹",fmt(s.reload,1),"s",{delta:s.reload-b.reload,dd:1,betterWhenUp:false,w:"n"}),
     cell("弹匣容量",s.mag,"发",{w:"n"}),
@@ -1837,14 +2442,15 @@ function renderVehicleDetail(){
     radius?cell("爆炸半径",fmt(radius,1),"m",{w:"n"}):null,
     explDmg&&radius?cell("致死范围",fmt(killR,2),"m",{kill:true,w:"n"}):null,
   ].filter(Boolean)));
-  // --- ballistics ---
-  R.appendChild(group("弹道与成本",[
+  // --- 弹道与成本 ---
+  aflow.appendChild(group("弹道与成本",[
     cell("枪口初速",fmt(s.velocity),"m/s",{w:"n"}),
     cell("射程",fmt(s.rNear,0)+" → "+fmt(s.rFar,0),"m",{w:"w"}),
     cell("最大射程",fmt(s.rMax),"m",{w:"n"}),
-    cell("武器散布",fmt(s.cone,3),"°",{w:"n"}),
+    cell("武器散布",`0 <small>(${fmt(s.cone,3)}°)</small>`,"",{w:"n"}),
     (shellCost==="free")?cell("每发成本","免费","",{w:"n"}):((shellCost!=null)?cell("每发成本",cr(fmt(shellCost,2)),"",{w:"n"}):null),
   ].filter(Boolean)));
+  R.appendChild(aflow);
 
   // combat curves (side column: armor curves, plus blast falloff for HE) + accuracy
   lastStats=s; lastStatsBase=b;
@@ -1929,7 +2535,7 @@ const VVS_GROUPS=[
   {title:"弹道",rows:[
     {label:"枪口初速",get:c=>c.s?c.s.velocity:0,unit:"m/s",better:"up"},
     {label:"射程",get:c=>c.s?c.s.rFar:0,disp:c=>c.s?fmt(c.s.rNear,0)+" \u2192 "+fmt(c.s.rFar,0):"\u2014",unit:"m",better:"up"},
-    {label:"武器散布",get:c=>c.s?c.s.cone:0,dd:3,unit:"\u00b0",better:"down"},
+    {label:"武器散布",get:c=>c.s?c.s.cone:0,dd:3,unit:"",better:"down",disp:c=>c.s?`0 <small>(${fmt(c.s.cone,3)}\u00b0)</small>`:"\u2014"},
   ]},
   {title:"经济",rows:[
     {label:"每发成本",get:c=>vvsShot(c).n,disp:c=>vvsShot(c).d,better:"down"},
@@ -2010,6 +2616,7 @@ function renderVehicleVersus(){
   barWrap.appendChild(bar); host.appendChild(barWrap);
 
   const cols=vehVersusCols().filter(Boolean);
+  const slots=[0,1,2].map(i=>cols.find(c=>c.i===i)||null); // keep each vehicle in its own column position
 
   const mkCg=()=>{const cg=el("colgroup");cg.appendChild(el("col","vs-col-lbl"));[0,1,2].forEach(()=>cg.appendChild(el("col","vs-col")));return cg;};
   const headTable=el("table","vs-table vs-headtable"); headTable.appendChild(mkCg());
@@ -2041,13 +2648,13 @@ function renderVehicleVersus(){
         const tr=el("tr","vs-row"); tr.appendChild(el("td","vs-lbl",row.label));
         const vals=cols.map(row.get); const finite=vals.filter(x=>isFinite(x));
         let best=null; if(finite.length)best=row.better==="up"?Math.max(...finite):Math.min(...finite);
-        cols.forEach((c,ci)=>{
-          const v=vals[ci], td=el("td");
+        slots.forEach(c=>{
+          if(!c){tr.appendChild(el("td","vs-empty",""));return;}
+          const v=row.get(c), td=el("td");
           td.innerHTML=(row.disp?row.disp(c):fmt(v,row.dd))+(row.unit?' <small>'+row.unit+'</small>':"");
           if(best!=null&&isFinite(v)&&Math.abs(v-best)<1e-6)td.classList.add("vs-win");
           tr.appendChild(td);
         });
-        for(let k=cols.length;k<3;k++)tr.appendChild(el("td","vs-empty",""));
         tb.appendChild(tr);
       });
       gt.appendChild(tb); panel.appendChild(gt);
@@ -2121,11 +2728,216 @@ function vehVersusChart(series,opts={}){
   return box;
 }
 
+/* ============================================================================
+   Loadout Maker — faction/class builder with EP budget
+   ========================================================================== */
+// 3-way magazine option: spare rounds + EP delta
+function ammoSpareMags(w,mode){ const cc=w.clipCount||1;
+  if(mode==="none")   return 0;
+  if(mode==="double") return Math.max(0,2*cc-2);
+  return Math.max(0,cc-1); }                                       // default
+function ammoSpare(w,mode){ return ammoSpareMags(w,mode)*(w.clipsize||0); }
+function ammoNotation(w,mode,bonusMags){ const cs=w.clipsize||0; return cs+"/"+(ammoSpareMags(w,mode||"default")+(bonusMags||0))*cs; } // bonusMags = Hoarder rank
+function ammoAdjustable(w){ return !!w.canAdjustClipCount && (w.clipsize||0)>0; }
+// "none" drops 1 EP, but a weapon can never go below 1 EP — so 1 EP pocket pistols can't drop ammo
+function ammoCanNone(w){ return ammoAdjustable(w) && (w.equipmentPointsCost||0)>=2; }
+function ammoMode(w,mode){ return (mode==="none"&&!ammoCanNone(w))?"default":(mode||"default"); }
+function ammoEP(w,mode){ const base=w.equipmentPointsCost||0; if(!ammoAdjustable(w)) return base; mode=ammoMode(w,mode); return Math.max(1,base+(mode==="double"?1:mode==="none"?-1:0)); }
+
+const LDM_CLASSES=[
+  {id:"inf",  name:"步兵",        ep:10},
+  {id:"tank", name:"坦克乘员",     ep:6},
+  {id:"para", name:"伞兵",         ep:8},
+  {id:"pilot",name:"战斗机飞行员", ep:6},
+  {id:"recon",name:"侦察兵",       ep:8},
+];
+// badges carry bonuses (None/Bronze/Silver/Gold = rank 0–3), no EP cost
+const LDM_RANKS=[{id:"none",label:"无"},{id:"bronze",label:"铜"},{id:"silver",label:"银"},{id:"gold",label:"金"}];
+function rankOf(id){ const i=LDM_RANKS.findIndex(r=>r.id===id); return i<0?0:i; }
+function ldmEquipBonus(w){ const L=state.ldm, c=w.weaponcategoryid;
+  if([5,6,7,9].includes(c)) return rankOf(L.badges.dynamite);          // Dynamite Lover: grenades/mines/AT grenades
+  if(c===4 && [73,74,75].includes(w.id)) return rankOf(L.badges.medic); // Combat Medic: first aid kits
+  return 0; }
+// EP rendered as small white circles, in two equal rows (in-game style)
+function epDotGrid(dots){ const top=Math.ceil(dots.length/2);
+  const mk=arr=>arr.map(d=>`<span class="epdot${d?" "+d:""}"></span>`).join("");
+  return `<span class="epgrid"><span class="eprow">${mk(dots.slice(0,top))}</span><span class="eprow">${mk(dots.slice(top))}</span></span>`; }
+function epDots(n){ n=Math.max(0,n|0); return `<span class="epdots" title="${n} EP">${epDotGrid(Array(n).fill(""))}</span>`; }
+function epMeterDots(used,cap){ const dots=[], fill=Math.min(used,cap), over=Math.max(0,used-cap);
+  for(let i=0;i<fill;i++)dots.push(""); for(let i=0;i<cap-fill;i++)dots.push("empty"); for(let i=0;i<over;i++)dots.push("over");
+  return `<span class="epdots ldm-ep-dots">${epDotGrid(dots)}</span>`; }
+const STARTER_RIFLES=new Set([14,40,44]);      // one per faction
+const PARA_LMGS=new Set([47,66]);     // GE / US para exception
+function isAntiMateriel(w){ return w.weaponcategoryid===12 && (w.equipmentPointsCost||0)>=7; } // PTRD/PTRS/PzB-39
+function isStarterRifle(w){ return w.weaponcategoryid===11 && STARTER_RIFLES.has(w.id); }
+function isParaLMG(w){ return w.weaponcategoryid===14 && PARA_LMGS.has(w.id); }
+function ldmClassOf(id){ return LDM_CLASSES.find(c=>c.id===id)||LDM_CLASSES[0]; }
+function isATweapon(w){ return w.weaponcategoryid===7 || w.weaponcategoryid===8 || isAntiMateriel(w); } // AT grenades, rocket launchers, anti-materiel rifles
+function ldmFacOk(w,fac){
+  if(w.factiontemplateid===0) return true;                              // shared
+  if(isATweapon(w)) return w.id===138 ? fac===3 : true;       // AT weapons are cross-faction, except PTRS (SU only)
+  return w.factiontemplateid===fac;
+}
+function ldmPrimaryAllowed(w,cls){
+  const c=w.weaponcategoryid;
+  switch(cls){
+    case "inf":   return [8,11,12,13,14,16].includes(c);          // everything incl launchers + anti-materiel
+    case "tank":  return c===16;
+    case "pilot": return c===16;
+    case "para":  return c===16 || isStarterRifle(w) || isParaLMG(w);
+    case "recon": return c===16 || isStarterRifle(w) || (c===12 && !isAntiMateriel(w));
+  }
+  return false;
+}
+function ldmPrimaries(fac,cls){ return WEAPONS.filter(w=>w.weaponslotcategoryid===1 && ldmFacOk(w,fac) && ldmPrimaryAllowed(w,cls)); }
+function ldmSecondaries(fac){ return WEAPONS.filter(w=>w.weaponslotcategoryid===2 && ldmFacOk(w,fac)); }          // handgun, all classes
+function ldmEquipment(fac,cls){ return WEAPONS.filter(w=>w.weaponslotcategoryid===4 && ldmFacOk(w,fac) && !(cls==="para" && w.id===102)); }
+// sight mods available on a gun for a class — high-mag scopes (>1.9×) are Recon-only
+function ldmSights(w,cls){ return (w.modifiers||[]).filter(m=>m.weaponModCategoryId===4 && (cls==="recon" || m.sightMagnification==null || m.sightMagnification<=1.9)); }
+
+// free-form inventory: items can be any allowed weapon/equipment, duplicates allowed, bounded only by EP
+function ldmInit(){ if(!state.ldm || !Array.isArray(state.ldm.items)) state.ldm={fac:(state.ldm&&state.ldm.fac)||1,cls:(state.ldm&&state.ldm.cls)||"inf",items:[]};
+  if(state.ldm.q==null) state.ldm.q=""; if(!Array.isArray(state.ldm.cats)) state.ldm.cats=[];
+  if(!state.ldm.badges) state.ldm.badges={hoarder:"none",dynamite:"none",medic:"none"}; return state.ldm; }
+function ldmIsGun(w){ return w.weaponslotcategoryid===1 || w.weaponslotcategoryid===2; }
+function ldmItemEP(it){ const w=WEAPONS.find(x=>x.id===it.wid); if(!w)return 0; return ldmIsGun(w)?ammoEP(w,it.ammo):(w.equipmentPointsCost||0)*(it.qty||1); }
+function loadoutEP(){ return state.ldm.items.reduce((s,it)=>s+ldmItemEP(it),0); }
+const LDM_SLOTS=4;                                                    // in-game: 4 inventory slots (each set / weapon = 1 slot)
+function loadoutSlots(){ return state.ldm.items.reduce((s,it)=>{const w=WEAPONS.find(x=>x.id===it.wid);return s+(w&&ldmIsGun(w)?1:(it.qty||1));},0); }
+function slotSquares(n){ let s=""; for(let i=0;i<LDM_SLOTS;i++)s+=`<span class="slotsq${i<n?" on":""}"></span>`; return `<span class="slotsqs">${s}</span>`; }
+function ldmAllowedIds(){ const L=state.ldm, s=new Set();
+  ldmPrimaries(L.fac,L.cls).forEach(w=>s.add(w.id)); ldmSecondaries(L.fac).forEach(w=>s.add(w.id)); ldmEquipment(L.fac,L.cls).forEach(w=>s.add(w.id)); return s; }
+function ldmAddItem(wid){ const L=state.ldm, w=WEAPONS.find(x=>x.id===wid); if(!w)return;
+  if(loadoutSlots()>=LDM_SLOTS){ vsToast("物品栏已满 — 最多 "+LDM_SLOTS+" 个槽位"); return; }
+  if(ldmIsGun(w)) L.items.push({wid,ammo:"default",sight:null});       // each gun instance is independent
+  else { const ex=L.items.find(it=>it.wid===wid); if(ex) ex.qty=(ex.qty||1)+1; else L.items.push({wid,qty:1}); } // equipment stacks
+  renderLoadout(); }
+function sanitizeLoadout(){ const L=state.ldm, allowed=ldmAllowedIds();
+  L.items=L.items.filter(it=>allowed.has(it.wid));
+  L.items.forEach(it=>{const w=WEAPONS.find(x=>x.id===it.wid); if(!w)return;
+    if(ldmIsGun(w)){ it.ammo=ammoMode(w,it.ammo); if(it.sight&&!ldmSights(w,L.cls).some(m=>m.id===it.sight))it.sight=null; }});
+}
+function ldmGunStats(w,s){
+  const cfg={ammoId:w.defaultAmmo.id,modIds:[],hitbox:"torso",heavyset:"none",fastReload:"none",ironFist:"none",grenadier:"none",stance:"stand"};
+  const r=compute(w,cfg);
+  if([7,8].includes(w.weaponcategoryid)) return `armor ${fmt(r.armorMin,0)}–${fmt(r.armorMax,0)} · pen ${fmt(r.penMin,0)}–${fmt(r.penMax,0)} mm`;
+  if(w.weaponcategoryid===20) return `melee`;
+  const dmg=r.dmgNear===r.dmgFar?fmt(r.dmgNear,0):`${fmt(r.dmgNear,0)}→${fmt(r.dmgFar,0)}`;
+  return `${dmg} hp · ${fmt(r.rpm,0)} rpm · ${fmt(r.rNear,0)}→${fmt(r.rFar,0)} m`;
+}
+// depot (catalog) — every item the class+faction can carry, each with an add button
+function ldmDepotRow(w){
+  const row=el("div","ldm-dep-row fac-"+w.factiontemplateid,`<span class="ldm-dep-n" title="${w.name}">${w.name}</span><span class="ldm-dep-ep">${epDots(w.equipmentPointsCost)}</span>`);
+  const add=el("button","ldm-dep-add","+"); add.title="加入配装"; if(loadoutSlots()>=LDM_SLOTS)add.disabled=true; add.onclick=()=>ldmAddItem(w.id);
+  row.appendChild(add); return row;
+}
+function ldmDepotGroup(label,list){ if(!list.length) return null;
+  const g=el("div","ldm-dep-grp"); g.appendChild(el("div","ldm-dep-h",label));
+  list.forEach(w=>g.appendChild(ldmDepotRow(w))); return g; }
+function ldmMatch(w){ const L=state.ldm;
+  if(L.q && !w.name.toLowerCase().includes(L.q.trim().toLowerCase())) return false;
+  if(L.cats.length && !L.cats.includes(gameCatOf(w))) return false;
+  return true; }
+// depot categories match the sidebar's merged grouping (CAT_MERGE): Rifles / SMG / LMG / Handguns / AT / Mines / Grenades / Melee / Field Gear
+function ldmCatLabel(w){ return w.weaponcategoryid===4 ? "野战装备" : ((CAT_MERGE[w.weaponcategoryid]||{}).label || CATEGORIES[w.weaponcategoryid] || ("类别 "+w.weaponcategoryid)); }
+function ldmCatOrder(lbl){ if(lbl==="野战装备") return 9; const e=Object.values(CAT_MERGE).find(x=>x.label===lbl); return e?e.order:99; }
+function ldmDepFill(listEl){
+  listEl.innerHTML=""; const L=state.ldm;
+  const all=[...ldmPrimaries(L.fac,L.cls), ...ldmSecondaries(L.fac), ...ldmEquipment(L.fac,L.cls)].filter(ldmMatch);
+  const groups={}; all.forEach(w=>{ (groups[ldmCatLabel(w)] ??= []).push(w); });
+  Object.keys(groups).sort((a,b)=>ldmCatOrder(a)-ldmCatOrder(b)).forEach(lbl=>listEl.appendChild(ldmDepotGroup(lbl,groups[lbl])));
+  if(!listEl.children.length) listEl.appendChild(el("div","ldm-empty","没有匹配的物品。"));
+}
+function ldmDepot(){
+  const L=state.ldm, box=el("div","ldm-depot");
+  box.appendChild(el("div","ldm-slot-h","仓库"));
+  const search=el("input","ldm-dep-search"); search.type="text"; search.placeholder="搜索仓库…"; search.value=L.q; search.autocomplete="off";
+  const listEl=el("div","ldm-dep-list");
+  search.oninput=()=>{L.q=search.value; ldmDepFill(listEl);};
+  box.appendChild(search);
+  const chips=el("div","catchips ldm-dep-chips");
+  GAME_CATS.forEach(g=>{const b=el("button","catchip"+(L.cats.includes(g.id)?" on":""));b.innerHTML=g.icon;b.title=g.label;b.setAttribute("aria-label",g.label);
+    b.onclick=()=>{const i=L.cats.indexOf(g.id);if(i>=0)L.cats.splice(i,1);else L.cats.push(g.id);renderLoadout();};chips.appendChild(b);});
+  box.appendChild(chips);
+  box.appendChild(listEl); ldmDepFill(listEl);
+  return box;
+}
+// one kit entry (gun: ammo + optic + stats; equipment: quantity stepper)
+function ldmKitCard(it,idx){
+  const w=WEAPONS.find(x=>x.id===it.wid); const card=el("div","ldm-kit-card");
+  const head=el("div","ldm-kit-head",`<span class="ldm-kit-n" title="${w.name}">${w.name}</span><span class="ldm-kit-ep">${epDots(ldmItemEP(it))}</span>`);
+  const rm=el("button","ldm-kit-rm","✕"); rm.title="移除"; rm.onclick=()=>{state.ldm.items.splice(idx,1);renderLoadout();};
+  head.appendChild(rm); card.appendChild(head);
+  if(ldmIsGun(w)){
+    if(ammoAdjustable(w)){
+      const ar=el("div","ldm-inrow"); ar.appendChild(el("span","ldm-mini-l","弹药"));
+      const aseg=el("div","seg ldm-ammoseg");
+      const ammoOpts=(ammoCanNone(w)?[["none","无"]]:[]).concat([["default","默认"],["double","双份"]]);
+      ammoOpts.forEach(([m,lbl])=>{const b=el("button",(it.ammo===m?"on":""),lbl);b.onclick=()=>{it.ammo=m;renderLoadout();};aseg.appendChild(b);});
+      ar.appendChild(aseg); card.appendChild(ar);
+      const hoard=rankOf(state.ldm.badges.hoarder);
+      card.appendChild(el("div","ldm-note",`<b>${ammoNotation(w,it.ammo,hoard)}</b>${hoard?` <span class="ldm-bonus">+${hoard} mag</span>`:""}`));
+    }
+    card.appendChild(el("div","ldm-stats",ldmGunStats(w,it)));
+  } else {
+    const qr=el("div","ldm-inrow"); qr.appendChild(el("span","ldm-mini-l","Qty"));
+    const dec=el("button","ldm-qbtn","−"); dec.onclick=()=>{it.qty=Math.max(1,(it.qty||1)-1);renderLoadout();};
+    const qv=el("span","ldm-qv",String(it.qty||1));
+    const inc=el("button","ldm-qbtn","+"); if(loadoutSlots()>=LDM_SLOTS)inc.disabled=true; inc.onclick=()=>{if(loadoutSlots()>=LDM_SLOTS){vsToast("物品栏已满 — 最多 "+LDM_SLOTS+" 个槽位");return;}it.qty=(it.qty||1)+1;renderLoadout();};
+    qr.appendChild(dec); qr.appendChild(qv); qr.appendChild(inc); card.appendChild(qr);
+    if((w.clipCount||0)>0){ const bonus=ldmEquipBonus(w), qty=it.qty||1, totalBonus=bonus*qty, units=(w.clipCount||1)*qty+totalBonus;
+      card.appendChild(el("div","ldm-note",`携带 <b>${units}</b>${totalBonus?` <span class="ldm-bonus">+${totalBonus}</span>`:""}`)); }
+  }
+  return card;
+}
+function renderLoadout(){
+  ldmInit(); sanitizeLoadout();
+  const host=$("#loadoutView"); host.innerHTML="";
+  const L=state.ldm, cls=ldmClassOf(L.cls), cap=cls.ep;
+  host.appendChild(el("h2","ldm-title","配装器"));
+  const head=el("div","ldm-head");
+  const facWrap=el("div","ldm-ctl"); facWrap.appendChild(el("label",null,"阵营"));
+  const facSeg=el("div","seg ldm-facseg");
+  [[1,"美"],[2,"德"],[3,"苏"]].forEach(([f,lbl])=>{const color=(FACTIONS[f]||{}).color||"#888", on=L.fac===f;
+    const b=el("button","ldm-facbtn"+(on?" on":""),`<span class="ldm-fdot" style="background:${color}"></span>${lbl}`);
+    if(on){b.style.background=color;b.style.borderColor=color;b.style.color="#161810";}
+    b.onclick=()=>{L.fac=f;renderLoadout();};facSeg.appendChild(b);});
+  facWrap.appendChild(facSeg); head.appendChild(facWrap);
+  const clsWrap=el("div","ldm-ctl"); clsWrap.appendChild(el("label",null,"兵种"));
+  const clsSeg=el("div","seg ldm-clsseg");
+  LDM_CLASSES.forEach(c=>{const b=el("button",(L.cls===c.id?"on":""),c.name);b.onclick=()=>{L.cls=c.id;renderLoadout();};clsSeg.appendChild(b);});
+  clsWrap.appendChild(clsSeg); head.appendChild(clsWrap);
+  host.appendChild(head);
+  const bWrap=el("div","ldm-badges"); bWrap.appendChild(el("label","ldm-badges-l","徽章"));
+  const brow=el("div","ldm-badge-row");
+  [["hoarder","囤积者"],["dynamite","炸药爱好者"],["medic","战地医护"]].forEach(([k,lbl])=>{
+    const col=el("div","ldm-badge"); col.appendChild(el("span","ldm-badge-n",lbl));
+    const sg=el("div","seg"); seg(sg,LDM_RANKS,L.badges[k],id=>{L.badges[k]=id;renderLoadout();}); col.appendChild(sg); brow.appendChild(col);
+  });
+  bWrap.appendChild(brow); host.appendChild(bWrap);
+  const used=loadoutEP(), over=used>cap, slots=loadoutSlots();
+  const meters=el("div","ldm-meters");
+  const meter=el("div","ldm-meter"+(over?" over":""));
+  meter.innerHTML=`<span class="ldm-meter-l">装备点数</span>${epMeterDots(used,cap)}<span class="ldm-meter-v"><b>${used}</b> / ${cap}${over?' · 超出预算':''}</span>`;
+  meters.appendChild(meter);
+  const smeter=el("div","ldm-meter ldm-slotmeter");
+  smeter.innerHTML=`<span class="ldm-meter-l">物品栏</span>${slotSquares(slots)}<span class="ldm-meter-v"><b>${slots}</b> / ${LDM_SLOTS}</span>`;
+  meters.appendChild(smeter);
+  host.appendChild(meters);
+  const area=el("div","ldm-area");
+  area.appendChild(ldmDepot());
+  const kit=el("div","ldm-kit"); kit.appendChild(el("div","ldm-slot-h",`你的配装 · ${loadoutSlots()} / ${LDM_SLOTS} 个槽位`));
+  if(L.items.length){ const grid=el("div","ldm-kit-grid"); L.items.forEach((it,i)=>grid.appendChild(ldmKitCard(it,i))); kit.appendChild(grid); }
+  else kit.appendChild(el("div","ldm-empty","从仓库添加武器与装备。"));
+  area.appendChild(kit); host.appendChild(area);
+}
+
 function syncTabs(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute("aria-selected",b.dataset.view===state.view));
   $("#detailView").classList.toggle("hidden",state.view!=="detail");
   $("#tableView").classList.toggle("active",state.view==="table");
   $("#versusView").classList.toggle("active",state.view==="versus");
+  $("#loadoutView").classList.toggle("active",state.view==="loadout");
   if(state.mode==="veh"){
     if(state.view==="table"){ renderVehicleTable(); }
     else if(state.view==="versus"){ renderVehicleVersus(); }
@@ -2134,6 +2946,7 @@ function syncTabs(){
   }
   if(state.view==="table")renderTable();
   else if(state.view==="versus")renderVersus();
+  else if(state.view==="loadout")renderLoadout();
   else renderDetail();
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{state.view=b.dataset.view;syncTabs();});
@@ -2160,7 +2973,11 @@ $("#search").oninput=e=>buildSidebar(e.target.value);
 // app builds everything client-side. Once the interactive UI is up, it's redundant.
 (function(){const s=document.getElementById("seoIntro"); if(s)s.style.display="none";})();
 
-ensureVisible(state.wid); buildSidebar(); renderDetail();
+// deep links: #w=<id> opens a weapon, #v=<id> a vehicle (the Discord bot links here)
+const deepLink=(()=>{ const m=/^#([wv])=(\d+)$/.exec(location.hash||""); return m?{kind:m[1],id:+m[2]}:null; })();
+if(deepLink&&deepLink.kind==="w"&&WEAPONS.some(w=>w.id===deepLink.id)){ state.wid=deepLink.id; state.ammoId=curWeapon().defaultAmmo.id; }
+ensureVisible(state.wid); buildFacChips(); buildChips(); buildVehicleChips(); buildSidebar(); renderDetail();
+if(deepLink&&deepLink.kind==="v"&&typeof VEHICLES!=="undefined"&&VEHICLES.some(v=>v.id===deepLink.id)){ applyMode("veh"); selectVehicle(deepLink.id); }
 </script>
 </body>
 </html>
